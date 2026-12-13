@@ -128,3 +128,5 @@ Na ficha, o selo mostra **Manual / ⚡ Pix Automático / 💳 Cartão •••�
 
 1. **Front do cliente** (`/loja/`): o cliente se cadastra, escolhe o plano, paga online e reserva quadra avulsa.
 2. **Pagamento online + débito automático real**: Edge Function com cron chamando o gateway (Asaas/Mercado Pago/Efí) e webhook dando baixa sozinho; envio automático da régua de lembretes no WhatsApp.
+
+Deploy automático via GitHub Actions + Cloudflare Workers (push na main publica).
