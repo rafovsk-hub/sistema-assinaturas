@@ -180,3 +180,15 @@ end;
 $$;
 revoke all on function public.claim_first_admin(text) from public;
 grant execute on function public.claim_first_admin(text) to authenticated;
+
+-- ---------- CORREÇÃO 2026-12-13: cliente logado também lê planos/quadras ----------
+-- As policies públicas originais eram só para anon; o cliente logado é
+-- "authenticated" e caía fora, vendo a loja vazia.
+drop policy if exists "cliente_planos_ativos" on public.planos;
+create policy "cliente_planos_ativos" on public.planos
+  for select to authenticated using (ativo = true);
+drop policy if exists "cliente_quadras_ativas" on public.quadras;
+create policy "cliente_quadras_ativas" on public.quadras
+  for select to authenticated using (ativa = true);
+grant select on public.reservas_publico to authenticated;
+grant select on public.loja_publico to authenticated;
