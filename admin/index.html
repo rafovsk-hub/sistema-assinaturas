@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assinaturas — Admin</title>
+<meta name="theme-color" content="#0b0f0a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f0a; --bg2:#10160f; --card:#151d13; --card2:#1a2418; --line:#26331f;
+  --volt:#c6f135; --volt2:#9fd41c; --txt:#f2f7ec; --mut:#9db08f; --mut2:#6f8262;
+  --red:#ff5c5c; --orange:#ffb020; --blue:#4cc3ff; --radius:18px;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;min-height:100%}
+body{background:
+  radial-gradient(900px 500px at 85% -10%,rgba(198,241,53,.14),transparent 60%),
+  radial-gradient(700px 500px at -10% 110%,rgba(198,241,53,.07),transparent 60%),
+  var(--bg)}
+button{font-family:inherit;cursor:pointer;border:none}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--txt);background:#0e140d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--volt)}
+label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:block;margin:14px 0 6px}
+.btn{background:var(--volt);color:#141a08;font-weight:800;border-radius:14px;padding:13px 20px;font-size:15px;transition:.15s}
+.btn:hover{background:#d6ff4d;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--volt);color:var(--volt)}
+.btn.danger{background:transparent;color:var(--red);border:1px solid rgba(255,92,92,.4)}
+.btn.small{padding:8px 14px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:wait}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.chip.ok{background:rgba(198,241,53,.15);color:var(--volt)}
+.chip.warn{background:rgba(255,176,32,.15);color:var(--orange)}
+.chip.bad{background:rgba(255,92,92,.15);color:var(--red)}
+.chip.mut{background:rgba(157,176,143,.15);color:var(--mut)}
+.chip.blue{background:rgba(76,195,255,.15);color:var(--blue)}
+/* layout */
+#app{display:none;min-height:100vh}
+.layout{display:flex;min-height:100vh}
+aside{width:248px;flex:0 0 248px;background:rgba(16,22,15,.85);backdrop-filter:blur(14px);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:11px;padding:4px 8px 20px}
+.logo .mark{width:40px;height:40px;border-radius:12px;background:var(--volt);display:grid;place-items:center;font-weight:900;font-size:20px;color:#141a08;box-shadow:0 8px 22px rgba(198,241,53,.35)}
+.logo b{font-size:17px;letter-spacing:-.02em;display:block;line-height:1.1}
+.logo span{font-size:11px;color:var(--mut);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:var(--mut);font-weight:600;font-size:15px;padding:12px 14px;border-radius:13px;transition:.15s}
+nav button:hover{color:var(--txt);background:rgba(198,241,53,.06)}
+nav button.on{background:var(--volt);color:#141a08;font-weight:800}
+nav .ico{font-size:17px;width:22px;text-align:center}
+.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.userchip{display:flex;align-items:center;gap:10px;padding:6px 8px;font-size:14px;font-weight:700}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--volt),#5d8a12);display:grid;place-items:center;color:#141a08;font-weight:900}
+main{flex:1;min-width:0;padding:26px 30px 90px;max-width:1280px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.topbar h1{font-size:30px;font-weight:900;letter-spacing:-.03em}
+.topbar p{color:var(--mut);font-size:14px;margin-top:3px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.kpi .lbl{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.kpi .val{font-size:31px;font-weight:900;letter-spacing:-.03em;margin:7px 0 3px}
+.kpi .sub{font-size:13px;color:var(--mut)}
+.kpi.hero{background:linear-gradient(150deg,var(--volt),#8fce14);color:#141a08;border:none}
+.kpi.hero .lbl,.kpi.hero .sub{color:rgba(20,26,8,.7)}
+.two{grid-template-columns:1.6fr 1fr}
+.bars{display:flex;align-items:flex-end;gap:12px;height:170px;margin-top:18px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar .col{width:100%;max-width:52px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--volt),#6da30e);min-height:5px;transition:height .5s}
+.bar .col.dim{background:#2c3a24}
+.bar span{font-size:11px;color:var(--mut);font-weight:600;text-transform:capitalize}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid rgba(38,51,31,.7)}
+.rowline:last-child{border-bottom:none}
+.rowline b{font-size:15px}
+.rowline .mut{color:var(--mut);font-size:13px;margin-top:2px}
+.money{font-weight:800;white-space:nowrap}
+.empty{text-align:center;padding:52px 22px;color:var(--mut)}
+.empty .big{font-size:46px;margin-bottom:12px}
+.empty h3{color:var(--txt);font-size:19px;margin-bottom:7px}
+.empty p{font-size:14px;max-width:420px;margin:0 auto 18px;line-height:1.55}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar .grow{flex:1;min-width:180px}
+.seg{display:flex;background:#0e140d;border:1px solid var(--line);border-radius:13px;padding:4px;gap:3px;flex-wrap:wrap}
+.seg button{background:transparent;color:var(--mut);font-weight:700;font-size:13px;padding:8px 14px;border-radius:9px}
+.seg button.on{background:var(--volt);color:#141a08}
+.plans{grid-template-columns:repeat(auto-fill,minmax(272px,1fr))}
+.plan{position:relative;overflow:hidden}
+.plan::before{content:'';position:absolute;inset:0 0 auto 0;height:5px;background:var(--pc,var(--volt))}
+.plan h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.plan .price{font-size:34px;font-weight:900;letter-spacing:-.03em;margin:12px 0 2px}
+.plan .price small{font-size:14px;color:var(--mut);font-weight:600}
+.plan .desc{color:var(--mut);font-size:14px;line-height:1.55;margin:10px 0}
+.plan ul{list-style:none;margin:12px 0;display:grid;gap:7px}
+.plan li{font-size:14px;color:#d8e6c8;padding-left:24px;position:relative}
+.plan li::before{content:'✓';position:absolute;left:0;color:var(--volt);font-weight:900}
+.plan .acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut2);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid rgba(38,51,31,.6);font-size:14.5px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr.overdue td{background:rgba(255,92,92,.05)}
+.tablewrap{overflow-x:auto;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(4,7,4,.72);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:0}
+.ov.open{display:flex}
+.sheet{background:var(--bg2);border:1px solid var(--line);border-radius:24px 24px 0 0;width:100%;max-width:620px;max-height:92vh;overflow-y:auto;padding:26px 24px 34px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(34px);opacity:0}to{transform:none;opacity:1}}
+.sheet h2{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.sheet .sub{color:var(--mut);font-size:14px;margin-top:4px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0e140d;border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin-top:14px}
+.switch b{font-size:14.5px}.switch p{color:var(--mut);font-size:12.5px;margin-top:2px}
+.tgl{width:52px;height:30px;border-radius:999px;background:#2c3a24;position:relative;flex:0 0 52px;transition:.2s}
+.tgl::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#cfe3b8;transition:.2s}
+.tgl.on{background:var(--volt)}.tgl.on::after{left:25px;background:#141a08}
+.colors{display:flex;gap:10px;margin-top:6px}
+.colors button{width:38px;height:38px;border-radius:12px;border:3px solid transparent}
+.colors button.on{border-color:#fff}
+.sheet .acts{display:flex;gap:10px;margin-top:24px}
+.sheet .acts .btn{flex:1;padding:15px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:22px}
+.logincard{width:100%;max-width:420px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:34px 30px;box-shadow:var(--shadow)}
+.logincard .mark{width:58px;height:58px;border-radius:17px;background:var(--volt);display:grid;place-items:center;font-weight:900;font-size:28px;color:#141a08;margin-bottom:18px;box-shadow:0 12px 30px rgba(198,241,53,.35)}
+.logincard h1{font-size:27px;font-weight:900;letter-spacing:-.03em}
+.logincard p{color:var(--mut);font-size:14.5px;margin:7px 0 8px;line-height:1.55}
+.logincard .btn{width:100%;padding:15px;margin-top:20px;font-size:16px}
+.err{background:rgba(255,92,92,.12);border:1px solid rgba(255,92,92,.4);color:#ffb3b3;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:16px;display:none;line-height:1.5}
+.setupwarn{background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.45);color:#ffd98a;border-radius:12px;padding:13px 15px;font-size:13.5px;margin-top:16px;line-height:1.6;display:none}
+.linkbtn{background:none;color:var(--volt);font-weight:700;font-size:14px;margin-top:16px;width:100%;text-align:center}
+/* vitrine */
+.phone{width:min(390px,100%);margin:0 auto;background:#0d120c;border:1px solid var(--line);border-radius:38px;padding:16px;box-shadow:var(--shadow)}
+.phone .notch{width:110px;height:6px;border-radius:99px;background:#2c3a24;margin:2px auto 16px}
+.phone h2{font-size:23px;font-weight:900;letter-spacing:-.02em;text-align:center}
+.phone .psub{color:var(--mut);text-align:center;font-size:13.5px;margin:6px 0 18px}
+.vplan{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.vplan::before{content:'';position:absolute;inset:0 0 auto 0;height:5px;background:var(--pc,var(--volt))}
+.vplan .btn{width:100%;margin-top:14px}
+.permgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.permgrid label{display:flex;align-items:center;gap:9px;background:#0e140d;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--txt);cursor:pointer}
+.permgrid input{width:19px;height:19px;accent-color:var(--volt);flex:0 0 19px}
+.permgroup{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--volt);margin:18px 0 2px}
+.integ .acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.catsummary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.catsummary .chip{font-size:13px;padding:7px 14px;cursor:pointer;border:1px solid transparent;background:rgba(157,176,143,.13);color:var(--mut)}
+.catsummary .chip.on{background:var(--volt);color:#141a08}
+.toolbar select{width:auto;min-width:170px}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+.pager .info{color:var(--mut);font-size:13.5px}
+.pager .pages{display:flex;gap:6px;flex-wrap:wrap}
+.pager .pages button{background:#0e140d;border:1px solid var(--line);color:var(--mut);font-weight:700;font-size:13.5px;min-width:38px;height:38px;padding:0 10px;border-radius:11px}
+.pager .pages button.on{background:var(--volt);color:#141a08;border-color:var(--volt)}
+.pager .pages button:disabled{opacity:.35;cursor:default}
+.pager .pages .dots{align-self:center;color:var(--mut2);padding:0 2px}
+.vcat{font-size:15px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--volt);margin:20px 2px 12px;display:flex;align-items:center;gap:10px}
+.vcat::after{content:'';flex:1;height:1px;background:var(--line)}
+@media(max-width:640px){.toolbar select{flex:1;min-width:0}.pager{justify-content:center}.pager .info{width:100%;text-align:center}}
+.quadgrid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.court{position:relative;overflow:hidden}
+.court::before{content:'';position:absolute;inset:0 auto 0 0;width:5px;background:var(--sc,var(--volt))}
+.court h3{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.court .st{font-size:22px;font-weight:900;letter-spacing:-.02em;margin:10px 0 2px}
+.agenda-quadra{margin-top:18px}
+.agenda-quadra>h4{font-size:15px;font-weight:800;margin-bottom:4px}
+.slot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid rgba(38,51,31,.7)}
+.slot:last-child{border-bottom:none}
+.slot .hora{font-weight:900;font-size:15px;white-space:nowrap}
+.slot .acts{display:flex;gap:7px;flex-wrap:wrap}
+.note{background:rgba(76,195,255,.1);border:1px solid rgba(76,195,255,.35);color:#bfe6ff;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;margin-top:14px}
+@media(max-width:640px){.permgrid{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--volt);color:#141a08;font-weight:800;padding:13px 22px;border-radius:14px;z-index:90;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);max-width:92vw;text-align:center;font-size:14.5px}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.toast.bad{background:var(--red);color:#fff}
+.bottomnav{display:none}
+@media(max-width:900px){
+  aside{display:none}
+  main{padding:20px 16px 110px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .topbar h1{font-size:25px}
+  .bottomnav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(16,22,15,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;padding:7px;z-index:50;box-shadow:var(--shadow)}
+  .bottomnav{overflow-x:auto;scrollbar-width:none}.bottomnav::-webkit-scrollbar{display:none}.bottomnav button{flex:1 0 60px;background:transparent;color:var(--mut);font-size:10.5px;font-weight:700;padding:8px 2px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .bottomnav button .ico{font-size:19px}
+  .bottomnav button.on{background:var(--volt);color:#141a08}
+  .frow{grid-template-columns:1fr}
+  th:nth-child(3),td:nth-child(3){display:none}
+}
+@media(min-width:901px){.sheet{border-radius:24px;margin-bottom:4vh}.ov{align-items:center;padding:20px}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="logincard">
+    <div class="mark">A</div>
+    <h1 id="loginTitle">Painel da loja</h1>
+    <p id="loginSub">Entre com seu usuário e senha para gerenciar planos, assinantes e cobranças.</p>
+    <div class="setupwarn" id="setupWarn">⚙️ <b>Configuração pendente:</b> cole a URL e a chave pública do Supabase no topo do arquivo <b>admin/index.html</b> (constantes SUPABASE_URL e SUPABASE_ANON_KEY). Veja o passo a passo no README.</div>
+    <label>Usuário</label>
+    <input id="liUser" autocomplete="username" placeholder="ex.: rafael">
+    <label>Senha</label>
+    <input id="liPass" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div class="err" id="liErr"></div>
+    <button class="btn" id="liBtn" onclick="doLogin()">Entrar</button>
+    <button class="linkbtn" id="liToggle" onclick="toggleAuthMode()">Primeiro acesso? Criar conta do administrador</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="layout">
+    <aside>
+      <div class="logo"><div class="mark">A</div><div><b id="storeNameSide">Minha Loja</b><span>Assinaturas</span></div></div>
+      <nav id="sideNav"></nav>
+      <div class="sidefoot">
+        <div class="userchip"><div class="avatar" id="avatarLetter">R</div><div><div id="userName">—</div><div style="font-size:11px;color:var(--mut);font-weight:600">Administrador</div></div></div>
+        <button class="btn ghost small" style="width:100%;margin-top:10px" onclick="doLogout()">Sair</button>
+      </div>
+    </aside>
+    <main>
+      <div class="topbar">
+        <div><h1 id="pageTitle">Dashboard</h1><p id="pageSub"></p></div>
+        <div id="topActions"></div>
+      </div>
+      <div id="view"></div>
+    </main>
+  </div>
+  <div class="bottomnav" id="bottomNav"></div>
+</div>
+
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO — cole aqui os dados do seu projeto Supabase
+   (Supabase > Project Settings > API)
+   ============================================================ */
+const SUPABASE_URL = 'COLE_AQUI_A_URL_DO_SUPABASE';        // ex.: https://abcdefgh.supabase.co
+const SUPABASE_ANON_KEY = 'COLE_AQUI_A_CHAVE_PUBLICA';    // chave "publishable" / anon public
+/* ============================================================ */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BRL=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const todayISO=()=>new Date().toISOString().slice(0,10);
+const fmtDate=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-BR'):'—';
+const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const configured=()=>SUPABASE_URL.startsWith('http')&&SUPABASE_ANON_KEY.length>20;
+
+let session=null; try{session=JSON.parse(localStorage.getItem('assinaturas.auth.v1')||'null')}catch(e){}
+let authMode='login';
+let state={view:'dashboard',planos:[],assinantes:[],assinaturas:[],cobrancas:[],quadras:[],reservas:[],usuarios:[],integracoes:[],profile:null,config:{nome_loja:'Minha Loja',chave_pix:'',whatsapp:'',lembrete_dias_antes:3,lembrete_no_vencimento:true,lembrete_dias_depois:2,enviar_whatsapp:true},filterCobranca:'todas',searchAssinante:'',filterCategoria:'',filterPlano:'',paginaAssinantes:1,dataReservas:todayISO()};
+
+const NAV=[
+ {id:'dashboard',label:'Dashboard',ico:'📊',perm:'dashboard',sub:'Visão geral da sua loja de assinaturas'},
+ {id:'planos',label:'Planos',ico:'💎',perm:'planos_ver',sub:'Planos, valores e descrições que o cliente vê'},
+ {id:'assinantes',label:'Assinantes',ico:'👥',perm:'assinantes_ver',sub:'Clientes e suas assinaturas'},
+ {id:'cobrancas',label:'Cobranças',ico:'🧾',perm:'cobrancas_ver',sub:'Pagamentos, vencimentos e inadimplência'},
+ {id:'quadras',label:'Quadras',ico:'🏐',perm:['quadras_ver','reservas_ver'],sub:'Quadras, locações avulsas e reservas'},
+ {id:'vitrine',label:'Vitrine',ico:'📱',perm:'vitrine',sub:'Prévia de como o cliente vê no celular'},
+ {id:'usuarios',label:'Usuários',ico:'🔐',perm:'usuarios',sub:'Quem entra no painel e o que cada um pode fazer'},
+ {id:'integracoes',label:'Integrações',ico:'💳',perm:'integracoes',sub:'Mercado Pago, Pix, Stripe, Asaas e Pagar.me'},
+ {id:'config',label:'Configurações',ico:'⚙️',perm:'configuracoes',sub:'Nome da loja, Pix e WhatsApp'},
+];
+/* Permissões por módulo/função (SuperAdmin tem todas) */
+const PERMISSOES=[
+ ['Dashboard',[['dashboard','Ver dashboard e indicadores']]],
+ ['Planos',[['planos_ver','Ver planos'],['planos_editar','Criar, editar e excluir planos']]],
+ ['Assinantes',[['assinantes_ver','Ver assinantes'],['assinantes_editar','Cadastrar, assinar, pausar e cancelar']]],
+ ['Cobranças',[['cobrancas_ver','Ver cobranças'],['cobrancas_baixar','Dar baixa e cobrar (Pix/WhatsApp)']]],
+ ['Quadras e reservas',[['quadras_ver','Ver quadras'],['quadras_editar','Cadastrar e editar quadras'],['reservas_ver','Ver reservas e agenda'],['reservas_editar','Criar, cancelar e baixar reservas']]],
+ ['Loja',[['vitrine','Ver vitrine do cliente'],['configuracoes','Alterar configurações da loja']]],
+ ['Administração',[['usuarios','Gerenciar usuários e permissões'],['integracoes','Gerenciar integrações de pagamento']]],
+];
+const can=perm=>!!state.profile&&(state.profile.super_admin||(Array.isArray(perm)?perm.some(k=>!!(state.profile.permissoes||{})[k]):!!(state.profile.permissoes||{})[perm]));
+
+/* ---------- Supabase REST ---------- */
+function headers(extra){const h={apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json',...(extra||{})};
+  h.Authorization='Bearer '+(session?.access_token||SUPABASE_ANON_KEY);return h}
+async function sb(path,opts={}){
+  let r=await fetch(SUPABASE_URL+'/rest/v1/'+path,{...opts,headers:headers(opts.headers)});
+  if(r.status===401&&session?.refresh_token){ if(await refreshSession()) r=await fetch(SUPABASE_URL+'/rest/v1/'+path,{...opts,headers:headers(opts.headers)}); }
+  if(!r.ok){const t=await r.text();throw new Error('Erro '+r.status+': '+t.slice(0,220))}
+  const t=await r.text(); return t?JSON.parse(t):null;
+}
+const sbGet=(table,q='')=>sb(table+'?select=*'+q);
+const sbInsert=(table,row)=>sb(table,{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(row)}).then(a=>a[0]);
+const sbUpdate=(table,id,row)=>sb(table+'?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(row)}).then(a=>a[0]);
+const sbDelete=(table,id)=>sb(table+'?id=eq.'+id,{method:'DELETE'});
+
+/* ---------- Auth (usuário sem e-mail, igual à Escala) ---------- */
+const emailOf=u=>u.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@example.com';
+async function authFetch(path,body){
+  const r=await fetch(SUPABASE_URL+'/auth/v1/'+path,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.msg||j.message||j.error_description||('Erro '+r.status));
+  return j;
+}
+function saveSession(j,username){
+  session={access_token:j.access_token,refresh_token:j.refresh_token,username:username||session?.username||''};
+  localStorage.setItem('assinaturas.auth.v1',JSON.stringify(session));
+}
+async function refreshSession(){
+  try{const j=await authFetch('token?grant_type=refresh_token',{refresh_token:session.refresh_token});saveSession(j);return true}
+  catch(e){return false}
+}
+function toggleAuthMode(){
+  authMode=authMode==='login'?'register':'login';
+  $('#loginTitle').textContent=authMode==='login'?'Painel da loja':'Criar conta do administrador';
+  $('#loginSub').textContent=authMode==='login'
+    ?'Entre com seu usuário e senha para gerenciar planos, assinantes e cobranças.'
+    :'Primeiro acesso: crie o usuário administrador da loja. Guarde bem a senha.';
+  $('#liBtn').textContent=authMode==='login'?'Entrar':'Criar conta e entrar';
+  $('#liToggle').textContent=authMode==='login'?'Primeiro acesso? Criar conta do administrador':'Já tenho conta, quero entrar';
+  $('#liErr').style.display='none';
+}
+async function doLogin(){
+  const u=$('#liUser').value.trim(),p=$('#liPass').value;
+  const err=$('#liErr');err.style.display='none';
+  if(!configured()){err.textContent='Configure a URL e a chave do Supabase no arquivo antes de entrar (veja o README).';err.style.display='block';return}
+  if(!u||!p){err.textContent='Preencha usuário e senha.';err.style.display='block';return}
+  const btn=$('#liBtn');btn.disabled=true;btn.textContent='Aguarde…';
+  try{
+    let j;
+    if(authMode==='register'){
+      j=await authFetch('signup',{email:emailOf(u),password:p});
+      if(!j.access_token){ // confirmação de e-mail ligada no Supabase
+        throw new Error('Conta criada, mas o Supabase pediu confirmação de e-mail. Desligue "Confirmar e-mail" em Authentication > Entrar/Provedores e tente entrar.');
+      }
+    }else{
+      j=await authFetch('token?grant_type=password',{email:emailOf(u),password:p});
+    }
+    saveSession(j,u.toLowerCase());
+    const prof=await ensureProfile();
+    if(prof.status!=='ok'){
+      session=null;localStorage.removeItem('assinaturas.auth.v1');
+      throw new Error(prof.status==='inativo'
+        ?'Seu usuário foi desativado. Fale com o administrador da loja.'
+        :'Esta conta não tem acesso ao painel. Peça ao administrador para criar seu usuário na tela Usuários.');
+    }
+    state.profile=prof;
+    await enterApp();
+  }catch(e){
+    err.textContent=/invalid login/i.test(e.message)?'Usuário ou senha incorretos. Se é o primeiro acesso, toque em "Criar conta do administrador".':e.message;
+    err.style.display='block';
+  }finally{btn.disabled=false;btn.textContent=authMode==='login'?'Entrar':'Criar conta e entrar'}
+}
+/* Primeira conta vira SuperAdmin; demais só entram com perfil
+   criado na tela Usuários (public.usuarios no banco). */
+async function ensureProfile(){
+  return sb('rpc/claim_first_admin',{method:'POST',body:JSON.stringify({p_username:session?.username||''})});
+}
+function doLogout(){session=null;localStorage.removeItem('assinaturas.auth.v1');location.reload()}
+$('#liPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+
+/* ---------- carga de dados ---------- */
+async function loadAll(){
+  const [planos,assinantes,assinaturas,cobrancas,config,quadras,reservas]=await Promise.all([
+    sbGet('planos','&order=ordem.asc,created_at.asc'),
+    sbGet('assinantes','&order=nome.asc'),
+    sbGet('assinaturas','&order=created_at.desc'),
+    sbGet('cobrancas','&order=vencimento.asc'),
+    sbGet('configuracoes','&limit=1'),
+    sbGet('quadras','&order=nome.asc').catch(()=>[]),
+    sbGet('reservas','&order=data.asc,hora_inicio.asc').catch(()=>[]),
+  ]);
+  state.planos=planos;state.assinantes=assinantes;state.assinaturas=assinaturas;state.cobrancas=cobrancas;
+  state.quadras=quadras||[];state.reservas=reservas||[];
+  if(can('usuarios'))state.usuarios=await sbGet('usuarios','&order=created_at.asc').catch(()=>state.usuarios);
+  if(can('integracoes')||can('cobrancas_baixar'))state.integracoes=await sbGet('integracoes').catch(()=>state.integracoes);
+  if(config&&config[0])state.config={...state.config,...config[0]};
+  $('#storeNameSide').textContent=state.config.nome_loja||'Minha Loja';
+  document.title=(state.config.nome_loja||'Assinaturas')+' — Admin';
+}
+const planoById=id=>state.planos.find(p=>p.id===id);
+const assinanteById=id=>state.assinantes.find(a=>a.id===id);
+const periodoDias=p=>p.periodo==='mensal'?30:p.periodo==='trimestral'?90:p.periodo==='semestral'?180:p.periodo==='anual'?365:(p.periodo_dias||30);
+const periodoLabel=p=>({mensal:'mês',trimestral:'trimestre',semestral:'semestre',anual:'ano'}[p.periodo]||(p.periodo_dias+' dias'));
+const mensalEquiv=p=>(Number(p.preco)||0)*30/periodoDias(p);
+function assinaturaVigente(assinanteId){return state.assinaturas.find(a=>a.assinante_id===assinanteId&&['ativa','pausada','inadimplente'].includes(a.status))}
+const CATEGORIAS_SUGERIDAS=['Vôlei de Areia','Futevôlei','Beach Tennis'];
+const catPlano=p=>(p&&p.categoria?p.categoria.trim():'');
+function categoriasPlanos(){
+  const set=new Set(state.planos.map(catPlano).filter(Boolean));
+  return [...set].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+}
+function planoDoAssinante(a){const s=assinaturaVigente(a.id);return s?planoById(s.plano_id):null}
+function contagemPorCategoria(){
+  const m=new Map();
+  for(const a of state.assinantes){
+    const p=planoDoAssinante(a);if(!p)continue;
+    const c=catPlano(p)||'Sem categoria';
+    m.set(c,(m.get(c)||0)+1);
+  }
+  return [...m.entries()].sort((x,y)=>y[1]-x[1]);
+}
+function statusAssinante(a){
+  const s=assinaturaVigente(a.id);
+  if(!s)return['mut','Sem assinatura'];
+  if(s.status==='pausada')return['warn','Pausada'];
+  const vencida=state.cobrancas.some(c=>c.assinatura_id===s.id&&c.status==='pendente'&&c.vencimento<todayISO());
+  if(vencida||s.status==='inadimplente')return['bad','Inadimplente'];
+  return['ok','Ativa'];
+}
+/* ---------- cobrança automática (OPCIONAL, nunca obrigatória) ---------- */
+const assinaturaById=id=>state.assinaturas.find(a=>a.id===id);
+const GATEWAYS_AUTO=[['asaas','Asaas'],['mercado_pago','Mercado Pago'],['pagarme','Pagar.me'],['stripe','Stripe']];
+const gatewayLabel=g=>(GATEWAYS_AUTO.find(([k])=>k===g)||[])[1]||g||'—';
+function autoLabel(s,a){
+  if(!s||!s.cobranca_automatica)return['mut','Manual'];
+  if(s.metodo_automatico==='pix_automatico')
+    return['blue','⚡ Pix Automático'+(a&&a.pix_automatico_autorizado?'':' (aguardando autorização)')];
+  if(s.metodo_automatico==='cartao_recorrente')
+    return['ok','💳 Cartão ••••'+((a&&a.cartao_final)||'----')];
+  return['blue','⚡ Automática'];
+}
+const cobrancaEhAutomatica=c=>{const s=assinaturaById(c.assinatura_id);return !!(s&&s.cobranca_automatica&&c.status==='pendente')};
+/* ---------- quadras / reservas ---------- */
+const quadraById=id=>state.quadras.find(q=>q.id===id);
+const hhmm=t=>String(t||'').slice(0,5);
+const minutos=t=>{const[h,m]=hhmm(t).split(':').map(Number);return (h||0)*60+(m||0)};
+const reservasDoDia=data=>state.reservas.filter(r=>r.data===data&&r.status!=='cancelada')
+  .sort((a,b)=>hhmm(a.hora_inicio).localeCompare(hhmm(b.hora_inicio)));
+function statusQuadra(q,agora=new Date()){
+  const hoje=todayISO();
+  const doDia=reservasDoDia(hoje).filter(r=>r.quadra_id===q.id);
+  const agoraMin=agora.getHours()*60+agora.getMinutes();
+  const atual=doDia.find(r=>minutos(r.hora_inicio)<=agoraMin&&agoraMin<minutos(r.hora_fim));
+  if(atual)return{cls:'bad',cor:'var(--red)',label:'🔴 Ocupada',detalhe:'até '+hhmm(atual.hora_fim)+' · '+atual.cliente_nome,reserva:atual};
+  const proxima=doDia.find(r=>minutos(r.hora_inicio)>agoraMin);
+  if(proxima)return{cls:'warn',cor:'var(--orange)',label:'🟡 Reservada',detalhe:'hoje às '+hhmm(proxima.hora_inicio)+' · '+proxima.cliente_nome,reserva:proxima};
+  return{cls:'ok',cor:'var(--volt)',label:'🟢 Livre',detalhe:doDia.length?'sem mais reservas hoje':'nenhuma reserva hoje'};
+}
+function toast(msg,bad){const t=$('#toast');t.textContent=msg;t.className='toast show'+(bad?' bad':'');setTimeout(()=>t.className='toast',3200)}
+function openSheet(html){$('#sheet').innerHTML=html;$('#ov').classList.add('open')}
+function closeSheet(){$('#ov').classList.remove('open')}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
+
+
+/* ---------- navegação / render ---------- */
+function renderNav(){
+  const html=NAV.filter(n=>can(n.perm)).map(n=>`<button class="${state.view===n.id?'on':''}" onclick="go('${n.id}')"><span class="ico">${n.ico}</span>${n.label}</button>`).join('');
+  $('#sideNav').innerHTML=html;
+  $('#bottomNav').innerHTML=NAV.filter(n=>can(n.perm)).map(n=>`<button class="${state.view===n.id?'on':''}" onclick="go('${n.id}')"><span class="ico">${n.ico}</span>${n.label}</button>`).join('');
+}
+function go(v){state.view=v;render()}
+function render(manterScroll){
+  if(!can((NAV.find(x=>x.id===state.view)||{}).perm)){
+    const first=NAV.find(n=>can(n.perm));
+    state.view=first?first.id:'dashboard';
+  }
+  renderNav();
+  const n=NAV.find(x=>x.id===state.view);
+  $('#pageTitle').textContent=n.label;$('#pageSub').textContent=n.sub;
+  ({dashboard:vDashboard,planos:vPlanos,assinantes:vAssinantes,cobrancas:vCobrancas,quadras:vQuadras,vitrine:vVitrine,usuarios:vUsuarios,integracoes:vIntegracoes,config:vConfig}[state.view]||vDashboard)();
+  if(!manterScroll)window.scrollTo({top:0});
+  /* status das quadras ao vivo: atualiza a cada minuto sem roubar a tela */
+  clearInterval(state._quadTimer);
+  if(['dashboard','quadras'].includes(state.view))
+    state._quadTimer=setInterval(()=>{if(!document.querySelector('#ov.open'))render(true)},60000);
+}
+function emptyState(ico,title,text,btnLabel,onclick){
+  return `<div class="card empty"><div class="big">${ico}</div><h3>${title}</h3><p>${text}</p>${btnLabel?`<button class="btn" onclick="${onclick}">${btnLabel}</button>`:''}</div>`;
+}
+
+/* ---------- Dashboard ---------- */
+function vDashboard(){
+  $('#topActions').innerHTML=can('planos_editar')?`<button class="btn" onclick="formPlano()">+ Novo plano</button>`:'';
+  const ativas=state.assinaturas.filter(a=>a.status==='ativa');
+  const mrr=ativas.reduce((s,a)=>{const p=planoById(a.plano_id);return s+(p?mensalEquiv(p):0)},0);
+  const hoje=todayISO(),mesAtual=hoje.slice(0,7);
+  const recebidoMes=state.cobrancas.filter(c=>c.status==='paga'&&(c.pago_em||'').startsWith(mesAtual)).reduce((s,c)=>s+Number(c.valor),0);
+  const vencidas=state.cobrancas.filter(c=>c.status==='pendente'&&c.vencimento<hoje);
+  const proximas=state.cobrancas.filter(c=>c.status==='pendente'&&c.vencimento>=hoje).slice(0,6);
+  const meses=[];const base=new Date();
+  for(let i=5;i>=0;i--){const d=new Date(base.getFullYear(),base.getMonth()-i,1);
+    const key=d.toISOString().slice(0,7);
+    meses.push({label:d.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''),
+      valor:state.cobrancas.filter(c=>c.status==='paga'&&(c.pago_em||'').startsWith(key)).reduce((s,c)=>s+Number(c.valor),0)});}
+  const max=Math.max(...meses.map(m=>m.valor),1);
+  $('#view').innerHTML=`
+  <div class="grid kpis">
+    <div class="card kpi hero"><div class="lbl">Receita recorrente (MRR)</div><div class="val">${BRL(mrr)}</div><div class="sub">por mês, das assinaturas ativas</div></div>
+    <div class="card kpi"><div class="lbl">Assinantes ativos</div><div class="val">${ativas.length}</div><div class="sub">${state.assinantes.length} cadastrados no total</div></div>
+    <div class="card kpi"><div class="lbl">Recebido no mês</div><div class="val">${BRL(recebidoMes)}</div><div class="sub">pagamentos confirmados</div></div>
+    <div class="card kpi"><div class="lbl">Cobranças vencidas</div><div class="val" style="color:${vencidas.length?'var(--red)':'inherit'}">${vencidas.length}</div><div class="sub">${BRL(vencidas.reduce((s,c)=>s+Number(c.valor),0))} em atraso</div></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><b style="font-size:16px">Receita — últimos 6 meses</b>
+      <div class="bars">${meses.map(m=>`<div class="bar"><span style="color:var(--txt);font-weight:700">${m.valor?BRL(m.valor).replace('R$',''):''}</span><div class="col ${m.valor?'':'dim'}" style="height:${Math.max(4,m.valor/max*100)}%"></div><span>${m.label}</span></div>`).join('')}</div>
+    </div>
+    <div class="card"><b style="font-size:16px">Próximas cobranças</b>
+      ${proximas.length?proximas.map(c=>{const a=assinanteById(c.assinante_id);return `<div class="rowline"><div><b>${esc(a?a.nome:'—')}</b><div class="mut">vence ${fmtDate(c.vencimento)}</div></div><span class="money">${BRL(c.valor)}</span></div>`}).join('')
+      :'<p style="color:var(--mut);font-size:14px;margin-top:14px;line-height:1.6">Nenhuma cobrança a vencer. Crie um plano e assine o primeiro cliente para começar.</p>'}
+    </div>
+  </div>
+  ${painelQuadrasDashboard()}
+  ${!state.planos.length?`<div style="margin-top:16px">${emptyState('💎','Sua loja ainda não tem planos','Crie o primeiro plano com valor e descrição, ou comece por um modelo pronto de academia, clínica, barbearia ou escola.','Criar primeiro plano','formPlano()')}</div>`:''}`;
+}
+
+/* ---------- Dashboard: Quadras agora ---------- */
+function painelQuadrasDashboard(){
+  if(!can(['quadras_ver','reservas_ver']))return '';
+  if(!state.quadras.length){
+    return can('quadras_editar')?`<div class="card" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+      <div><b style="font-size:16px">🏐 Quadras e locações avulsas</b>
+      <p style="color:var(--mut);font-size:13.5px;margin-top:4px">Cadastre suas quadras para alugar horários avulsos e ver aqui, ao vivo, quais estão livres.</p></div>
+      <button class="btn" onclick="go('quadras')">Cadastrar quadra</button></div>`:'';
+  }
+  const hoje=todayISO();
+  const agenda=reservasDoDia(hoje);
+  return `
+  <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <b style="font-size:18px">🏐 Quadras agora</b>
+    <span style="color:var(--mut);font-size:13px">atualiza sozinho a cada minuto · ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span>
+  </div>
+  <div class="grid quadgrid" style="margin-top:14px">
+    ${state.quadras.filter(q=>q.ativa).map(q=>{const st=statusQuadra(q);return `
+    <div class="card court" style="--sc:${st.cor}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <h3>${esc(q.nome)}</h3>
+      </div>
+      <div class="st" style="color:${st.cor}">${st.label}</div>
+      <div style="color:var(--mut);font-size:13.5px">${esc(st.detalhe)}</div>
+      <div style="color:var(--mut);font-size:13px;margin-top:8px">${BRL(q.valor_hora)}/hora</div>
+    </div>`}).join('')}
+  </div>
+  <div class="card" style="margin-top:16px"><b style="font-size:16px">Reservas de hoje (${fmtDate(hoje)})</b>
+    ${agenda.length?agenda.map(r=>{const q=quadraById(r.quadra_id);return `
+      <div class="rowline"><div><b>${hhmm(r.hora_inicio)}–${hhmm(r.hora_fim)} · ${esc(q?q.nome:'Quadra')}</b>
+      <div class="mut">${esc(r.cliente_nome)}${r.cliente_telefone?' · '+esc(r.cliente_telefone):''}</div></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        ${r.pagamento_status==='pago'?'<span class="chip ok">Pago</span>':'<span class="chip warn">A pagar</span>'}
+        <span class="money">${BRL(r.valor)}</span></div></div>`}).join('')
+    :'<p style="color:var(--mut);font-size:14px;margin-top:12px">Nenhuma reserva para hoje. Horário livre é dinheiro parado — divulgue a locação avulsa!</p>'}
+  </div>`;
+}
+
+/* ---------- Quadras e reservas (locações avulsas) ---------- */
+function vQuadras(){
+  $('#topActions').innerHTML=`
+    ${can('reservas_editar')&&state.quadras.some(q=>q.ativa)?`<button class="btn" onclick="formReserva()">+ Nova reserva</button>`:''}
+    ${can('quadras_editar')?`<button class="btn ghost" onclick="formQuadra()">+ Nova quadra</button>`:''}`;
+  if(!state.quadras.length){
+    $('#view').innerHTML=emptyState('🏐','Nenhuma quadra cadastrada',
+      'Cadastre suas quadras com valor por hora para alugar horários avulsos e controlar as reservas.',
+      can('quadras_editar')?'+ Cadastrar quadra':'','formQuadra()');
+    return;
+  }
+  const data=state.dataReservas||todayISO();
+  const agenda=reservasDoDia(data);
+  $('#view').innerHTML=`
+  <div class="grid quadgrid">
+    ${state.quadras.map(q=>{const st=statusQuadra(q);return `
+    <div class="card court" style="--sc:${q.ativa?st.cor:'var(--mut2)'}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <h3>${esc(q.nome)}</h3>
+        ${q.ativa?'':'<span class="chip mut">Inativa</span>'}
+      </div>
+      ${q.ativa?`<div class="st" style="color:${st.cor}">${st.label}</div>
+      <div style="color:var(--mut);font-size:13.5px">${esc(st.detalhe)}</div>`
+      :'<div style="color:var(--mut);font-size:13.5px;margin-top:10px">Fora de uso no momento.</div>'}
+      <div style="margin-top:10px"><span class="money" style="font-size:18px">${BRL(q.valor_hora)}</span><span style="color:var(--mut);font-size:13px">/hora</span></div>
+      ${q.observacoes?`<p style="color:var(--mut);font-size:13px;margin-top:7px;line-height:1.5">${esc(q.observacoes)}</p>`:''}
+      ${can('quadras_editar')?`<div class="acts" style="display:flex;gap:8px;margin-top:15px;flex-wrap:wrap">
+        <button class="btn small" onclick="formQuadra('${q.id}')">Editar</button>
+        <button class="btn ghost small" onclick="toggleQuadraAtiva('${q.id}')">${q.ativa?'Desativar':'Ativar'}</button>
+        <button class="btn danger small" onclick="excluirQuadra('${q.id}')">Excluir</button>
+      </div>`:''}
+    </div>`}).join('')}
+  </div>
+  ${can('reservas_ver')?`
+  <div class="card" style="margin-top:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <b style="font-size:17px">📅 Agenda de reservas</b>
+      <input type="date" value="${data}" style="width:auto" onchange="state.dataReservas=this.value;render(true)">
+    </div>
+    ${state.quadras.filter(q=>q.ativa).map(q=>{
+      const lista=agenda.filter(r=>r.quadra_id===q.id);
+      return `<div class="agenda-quadra"><h4>${esc(q.nome)}
+        <span style="color:var(--mut);font-weight:600;font-size:13px">· ${BRL(q.valor_hora)}/hora</span></h4>
+      ${lista.length?lista.map(r=>`
+        <div class="slot">
+          <div><span class="hora">${hhmm(r.hora_inicio)}–${hhmm(r.hora_fim)}</span>
+            <b style="margin-left:8px">${esc(r.cliente_nome)}</b>
+            <div style="color:var(--mut);font-size:13px;margin-top:2px">${esc(r.cliente_telefone||'')}${r.observacoes?' · '+esc(r.observacoes):''}</div></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            ${r.status==='ocupada'?'<span class="chip bad">Em quadra</span>':r.status==='concluida'?'<span class="chip mut">Concluída</span>':'<span class="chip warn">Reservada</span>'}
+            ${r.pagamento_status==='pago'?'<span class="chip ok">Pago</span>':'<span class="chip warn">A pagar</span>'}
+            <span class="money">${BRL(r.valor)}</span>
+          </div>
+          ${can('reservas_editar')?`<div class="acts">
+            ${r.status==='reservada'?`<button class="btn small" onclick="mudarReserva('${r.id}',{status:'ocupada'},'Cliente em quadra ✓')">▶ Entrou</button>`:''}
+            ${r.status==='ocupada'?`<button class="btn small" onclick="mudarReserva('${r.id}',{status:'concluida'},'Reserva concluída ✓')">✓ Concluir</button>`:''}
+            ${r.pagamento_status!=='pago'?`<button class="btn ghost small" onclick="copiarPixReserva('${r.id}')">Pix copia e cola</button>
+            <button class="btn ghost small" onclick="mudarReserva('${r.id}',{pagamento_status:'pago'},'Pagamento confirmado ✓')">✓ Pago</button>`:''}
+            ${r.status!=='concluida'?`<button class="btn danger small" onclick="cancelarReserva('${r.id}')">Cancelar</button>`:''}
+          </div>`:''}
+        </div>`).join('')
+      :'<p style="color:var(--mut);font-size:13.5px;padding:8px 0">Sem reservas neste dia — quadra livre o dia todo.</p>'}
+      </div>`}).join('')}
+  </div>`:'<p style="color:var(--mut);font-size:14px;margin-top:18px">Você não tem permissão para ver as reservas.</p>'}`;
+}
+let quadraDraft=null;
+function formQuadra(id){
+  const q=id?quadraById(id):{nome:'',valor_hora:'',ativa:true,observacoes:''};
+  quadraDraft={id:id||null,ativa:q.ativa!==false};
+  openSheet(`
+    <h2>${id?'Editar quadra':'Nova quadra'}</h2><p class="sub">Para locação avulsa por hora e reservas.</p>
+    <label>Nome da quadra</label><input id="fqNome" value="${esc(q.nome)}" placeholder="ex.: Quadra 1 — Areia">
+    <label>Valor por hora (R$)</label><input id="fqValor" type="number" step="0.01" min="0" value="${q.valor_hora}" placeholder="80,00">
+    <label>Observações (opcional)</label><textarea id="fqObs" rows="2" placeholder="ex.: tem iluminação, rede nova…">${esc(q.observacoes||'')}</textarea>
+    <div class="switch"><div><b>Quadra ativa</b><p>Disponível para reservas</p></div>
+      <button class="tgl ${quadraDraft.ativa?'on':''}" onclick="quadraDraft.ativa=!quadraDraft.ativa;this.classList.toggle('on')"></button></div>
+    <div class="acts"><button class="btn ghost" onclick="closeSheet()">Cancelar</button>
+    <button class="btn" id="fqSave" onclick="salvarQuadra()">Salvar quadra</button></div>`);
+}
+async function salvarQuadra(){
+  const row={nome:$('#fqNome').value.trim(),
+    valor_hora:parseFloat($('#fqValor').value)||0,observacoes:$('#fqObs').value.trim(),ativa:quadraDraft.ativa};
+  if(!row.nome||row.valor_hora<=0){toast('Informe nome e valor por hora da quadra',true);return}
+  const btn=$('#fqSave');btn.disabled=true;btn.textContent='Salvando…';
+  try{
+    if(quadraDraft.id)await sbUpdate('quadras',quadraDraft.id,row);else await sbInsert('quadras',row);
+    await loadAll();closeSheet();render(true);toast('Quadra salva ✓');
+  }catch(e){toast(e.message,true);btn.disabled=false;btn.textContent='Salvar quadra'}
+}
+async function toggleQuadraAtiva(id){
+  const q=quadraById(id);
+  try{await sbUpdate('quadras',id,{ativa:!q.ativa});await loadAll();render(true)}catch(e){toast(e.message,true)}
+}
+async function excluirQuadra(id){
+  if(state.reservas.some(r=>r.quadra_id===id&&r.status!=='cancelada')){
+    toast('Esta quadra já tem reservas. Desative em vez de excluir.',true);return}
+  if(!confirm('Excluir esta quadra?'))return;
+  try{await sbDelete('quadras',id);await loadAll();render(true);toast('Quadra excluída')}catch(e){toast(e.message,true)}
+}
+function calcValorReserva(){
+  const q=quadraById($('#frQuadra').value);
+  const ini=$('#frInicio').value,fim=$('#frFim').value;
+  if(!q||!ini||!fim)return;
+  const horas=(minutos(fim)-minutos(ini))/60;
+  if(horas>0)$('#frValor').value=(Number(q.valor_hora)*horas).toFixed(2);
+}
+function preencherClienteReserva(){
+  const a=assinanteById($('#frAssinante').value);
+  if(!a)return;
+  $('#frNome').value=a.nome;$('#frTel').value=a.telefone||'';
+}
+function formReserva(){
+  const quadrasAtivas=state.quadras.filter(q=>q.ativa);
+  if(!quadrasAtivas.length){toast('Cadastre uma quadra ativa primeiro',true);return}
+  openSheet(`
+    <h2>Nova reserva</h2><p class="sub">Locação avulsa — o valor é calculado pelo tempo de quadra.</p>
+    <label>Quadra</label>
+    <select id="frQuadra" onchange="calcValorReserva()">${quadrasAtivas.map(q=>`<option value="${q.id}">${esc(q.nome)} — ${BRL(q.valor_hora)}/hora</option>`).join('')}</select>
+    <label>Cliente já é assinante? (opcional)</label>
+    <select id="frAssinante" onchange="preencherClienteReserva()">
+      <option value="">Cliente avulso (preencher abaixo)</option>
+      ${state.assinantes.map(a=>`<option value="${a.id}">${esc(a.nome)}</option>`).join('')}
+    </select>
+    <div class="frow">
+      <div><label>Nome do cliente</label><input id="frNome" placeholder="Nome de quem reservou"></div>
+      <div><label>WhatsApp</label><input id="frTel" placeholder="(14) 99999-9999"></div>
+    </div>
+    <div class="frow">
+      <div><label>Data</label><input id="frData" type="date" value="${state.dataReservas||todayISO()}"></div>
+      <div><label>Valor (R$)</label><input id="frValor" type="number" step="0.01" min="0" placeholder="0,00"></div>
+    </div>
+    <div class="frow">
+      <div><label>Início</label><input id="frInicio" type="time" value="18:00" onchange="calcValorReserva()"></div>
+      <div><label>Fim</label><input id="frFim" type="time" value="19:00" onchange="calcValorReserva()"></div>
+    </div>
+    <label>Observações (opcional)</label><textarea id="frObs" rows="2"></textarea>
+    <div class="acts"><button class="btn ghost" onclick="closeSheet()">Cancelar</button>
+    <button class="btn" id="frSave" onclick="salvarReserva()">Reservar quadra</button></div>`);
+  calcValorReserva();
+}
+async function salvarReserva(){
+  const row={
+    quadra_id:$('#frQuadra').value,
+    assinante_id:$('#frAssinante').value||null,
+    cliente_nome:$('#frNome').value.trim(),
+    cliente_telefone:$('#frTel').value.trim(),
+    data:$('#frData').value,hora_inicio:$('#frInicio').value,hora_fim:$('#frFim').value,
+    valor:parseFloat($('#frValor').value)||0,
+    status:'reservada',pagamento_status:'pendente',
+    observacoes:$('#frObs').value.trim(),
+  };
+  if(!row.cliente_nome||!row.data||!row.hora_inicio||!row.hora_fim){toast('Preencha cliente, data e horários',true);return}
+  if(minutos(row.hora_fim)<=minutos(row.hora_inicio)){toast('O horário de fim precisa ser depois do início',true);return}
+  const conflito=state.reservas.find(r=>r.quadra_id===row.quadra_id&&r.data===row.data&&r.status!=='cancelada'
+    &&minutos(row.hora_inicio)<minutos(r.hora_fim)&&minutos(r.hora_inicio)<minutos(row.hora_fim));
+  if(conflito){
+    toast(`⚠️ Horário ocupado: ${conflito.cliente_nome} já reservou ${hhmm(conflito.hora_inicio)}–${hhmm(conflito.hora_fim)} nesta quadra.`,true);
+    return;
+  }
+  const btn=$('#frSave');btn.disabled=true;btn.textContent='Reservando…';
+  try{
+    await sbInsert('reservas',row);
+    state.dataReservas=row.data;
+    await loadAll();closeSheet();render(true);toast('Quadra reservada ✓');
+  }catch(e){toast(e.message,true);btn.disabled=false;btn.textContent='Reservar quadra'}
+}
+async function mudarReserva(id,patch,msg){
+  try{await sbUpdate('reservas',id,patch);await loadAll();render(true);toast(msg)}catch(e){toast(e.message,true)}
+}
+async function cancelarReserva(id){
+  const r=state.reservas.find(x=>x.id===id);
+  if(!confirm(`Cancelar a reserva de ${r.cliente_nome} (${hhmm(r.hora_inicio)}–${hhmm(r.hora_fim)})?`))return;
+  mudarReserva(id,{status:'cancelada'},'Reserva cancelada');
+}
+async function copiarPixReserva(id){
+  const r=state.reservas.find(x=>x.id===id);
+  const payload=gerarPixCopiaECola(r);
+  if(!payload){toast('Configure a chave Pix em Integrações ou Configurações',true);return}
+  try{await navigator.clipboard.writeText(payload);toast('Pix copia e cola da reserva copiado ✓')}
+  catch(e){prompt('Copie o Pix copia e cola:',payload)}
+}
+
+/* ---------- Planos ---------- */
+const CORES=['#c6f135','#4cc3ff','#ff7ad9','#ffb020','#ff5c5c','#9d7bff'];
+const MODELOS={
+  academia:{nome:'Plano Academia',descricao:'Treine todos os dias, sem fidelidade. Cancele quando quiser.',beneficios:['Musculação livre','Aulas coletivas','Avaliação física'],preco:119.90,periodo:'mensal'},
+  clinica:{nome:'Plano Clínica',descricao:'Cuidado contínuo com consultas e acompanhamento mensal.',beneficios:['1 consulta por mês','Retornos ilimitados','Suporte no WhatsApp'],preco:149.90,periodo:'mensal'},
+  barbearia:{nome:'Plano Barbearia',descricao:'Corte sempre em dia, sem se preocupar com pagamento avulso.',beneficios:['Cortes ilimitados','Barba inclusa','Prioridade na agenda'],preco:89.90,periodo:'mensal'},
+  volei_areia:{nome:'Vôlei de Areia — Mensal',categoria:'Vôlei de Areia',descricao:'Aulas e treinos de vôlei de areia toda semana, para todos os níveis.',beneficios:['Aulas com professor','Quadra liberada para treino','Turmas por nível'],preco:149.90,periodo:'mensal'},
+  futvolei:{nome:'Futevôlei — Mensal',categoria:'Futevôlei',descricao:'Treinos de futevôlei com turmas por nível e jogos toda semana.',beneficios:['Aulas com professor','Jogos e desafios semanais','Turmas por nível'],preco:149.90,periodo:'mensal'},
+  beach_tenis:{nome:'Beach Tennis — Mensal',categoria:'Beach Tennis',descricao:'Aulas de beach tennis e quadra para jogar com a turma.',beneficios:['Aulas com professor','Quadra liberada para jogo','Torneios internos'],preco:179.90,periodo:'mensal'},
+  escola:{nome:'Plano Escola',descricao:'Mensalidade do curso com material e suporte inclusos.',beneficios:['Aulas semanais','Material didático','Certificado'],preco:199.90,periodo:'mensal'},
+};
+function vPlanos(){
+  $('#topActions').innerHTML=can('planos_editar')?`<button class="btn" onclick="formPlano()">+ Novo plano</button>`:'';
+  if(!state.planos.length){
+    $('#view').innerHTML=emptyState('💎','Nenhum plano criado','Comece do zero ou use um modelo pronto e ajuste os valores.','+ Criar plano','formPlano()')
+      +`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:16px">
+        ${[['volei_areia','🏐 Vôlei de Areia'],['futvolei','⚽ Futevôlei'],['beach_tenis','🎾 Beach Tennis'],['academia','🏋️ Academia'],['clinica','🩺 Clínica'],['barbearia','💈 Barbearia'],['escola','🎓 Escola']].map(([k,l])=>`<button class="btn ghost" style="padding:18px" onclick="formPlano(null,'${k}')">${l}</button>`).join('')}
+      </div>`;
+    return;
+  }
+  $('#view').innerHTML=`<div class="grid plans">${state.planos.map(p=>`
+    <div class="card plan" style="--pc:${esc(p.cor||'#c6f135')}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <h3>${esc(p.nome)}</h3>
+        ${p.destaque?'<span class="chip ok">⭐ Destaque</span>':''}
+        ${!p.ativo?'<span class="chip mut">Inativo</span>':''}
+      </div>
+      ${catPlano(p)?`<div style="margin-top:9px"><span class="chip blue">${esc(catPlano(p))}</span></div>`:''}
+      <div class="price">${BRL(p.preco)}<small>/${periodoLabel(p)}</small></div>
+      ${Number(p.matricula)>0?`<div style="color:var(--mut);font-size:13px">+ ${BRL(p.matricula)} de matrícula</div>`:''}
+      ${p.teste_gratis_dias>0?`<div style="color:var(--volt);font-size:13px;font-weight:700;margin-top:3px">${p.teste_gratis_dias} dias grátis</div>`:''}
+      ${p.descricao?`<p class="desc">${esc(p.descricao)}</p>`:''}
+      ${(p.beneficios||[]).length?`<ul>${p.beneficios.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}
+      <div style="color:var(--mut);font-size:13px">${state.assinaturas.filter(a=>a.plano_id===p.id&&a.status==='ativa').length} assinante(s) ativo(s)</div>
+      ${can('planos_editar')?`<div class="acts">
+        <button class="btn small" onclick="formPlano('${p.id}')">Editar</button>
+        <button class="btn ghost small" onclick="togglePlanoAtivo('${p.id}')">${p.ativo?'Desativar':'Ativar'}</button>
+        <button class="btn danger small" onclick="excluirPlano('${p.id}')">Excluir</button>
+      </div>`:''}
+    </div>`).join('')}</div>`;
+}
+let planoDraft=null;
+function formPlano(id,modelo){
+  const base=id?{...planoById(id)}:(modelo?{...MODELOS[modelo],beneficios:[...MODELOS[modelo].beneficios]}:{});
+  planoDraft={id:id||null,nome:'',categoria:'',preco:'',periodo:'mensal',periodo_dias:30,descricao:'',beneficios:[],matricula:0,teste_gratis_dias:0,cor:'#c6f135',destaque:false,ativo:true,ordem:state.planos.length,...base};
+  const p=planoDraft;
+  openSheet(`
+    <h2>${id?'Editar plano':'Novo plano'}</h2><p class="sub">É assim que o cliente vai ver na vitrine.</p>
+    <label>Nome do plano</label><input id="fpNome" value="${esc(p.nome)}" placeholder="ex.: Vôlei de Areia — Mensal">
+    <label>Categoria / modalidade</label>
+    <input id="fpCategoria" list="categoriasSugeridas" value="${esc(p.categoria||'')}" placeholder="ex.: Vôlei de Areia, Futevôlei, Beach Tennis">
+    <datalist id="categoriasSugeridas">${[...new Set([...CATEGORIAS_SUGERIDAS,...categoriasPlanos()])].map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+    <div class="frow">
+      <div><label>Valor (R$)</label><input id="fpPreco" type="number" step="0.01" min="0" value="${p.preco}" placeholder="119,90"></div>
+      <div><label>Período</label><select id="fpPeriodo" onchange="$('#fpDiasWrap').style.display=this.value==='personalizado'?'block':'none'">
+        ${[['mensal','Mensal'],['trimestral','Trimestral'],['semestral','Semestral'],['anual','Anual'],['personalizado','Personalizado']].map(([v,l])=>`<option value="${v}" ${p.periodo===v?'selected':''}>${l}</option>`).join('')}
+      </select></div>
+    </div>
+    <div id="fpDiasWrap" style="display:${p.periodo==='personalizado'?'block':'none'}"><label>Dias do período</label><input id="fpDias" type="number" min="1" value="${p.periodo_dias||30}"></div>
+    <label>Descrição</label><textarea id="fpDesc" rows="3" placeholder="Descreva o plano em uma ou duas frases…">${esc(p.descricao||'')}</textarea>
+    <label>Benefícios (um por linha)</label><textarea id="fpBen" rows="4" placeholder="Musculação livre&#10;Aulas coletivas&#10;Sem fidelidade">${esc((p.beneficios||[]).join('\n'))}</textarea>
+    <div class="frow">
+      <div><label>Matrícula (R$, opcional)</label><input id="fpMat" type="number" step="0.01" min="0" value="${p.matricula||0}"></div>
+      <div><label>Teste grátis (dias)</label><input id="fpTeste" type="number" min="0" value="${p.teste_gratis_dias||0}"></div>
+    </div>
+    <label>Cor do plano</label>
+    <div class="colors">${CORES.map(c=>`<button style="background:${c}" class="${p.cor===c?'on':''}" onclick="planoDraft.cor='${c}';document.querySelectorAll('.colors button').forEach(b=>b.classList.remove('on'));this.classList.add('on')"></button>`).join('')}</div>
+    <div class="switch"><div><b>⭐ Plano em destaque</b><p>Aparece primeiro e com selo na vitrine</p></div><button class="tgl ${p.destaque?'on':''}" onclick="planoDraft.destaque=!planoDraft.destaque;this.classList.toggle('on')"></button></div>
+    <div class="switch"><div><b>Plano ativo</b><p>Visível para novos assinantes</p></div><button class="tgl ${p.ativo?'on':''}" onclick="planoDraft.ativo=!planoDraft.ativo;this.classList.toggle('on')"></button></div>
+    <div class="acts"><button class="btn ghost" onclick="closeSheet()">Cancelar</button><button class="btn" id="fpSave" onclick="salvarPlano()">Salvar plano</button></div>`);
+}
+async function salvarPlano(){
+  const row={
+    nome:$('#fpNome').value.trim(),categoria:$('#fpCategoria').value.trim(),preco:parseFloat($('#fpPreco').value)||0,
+    periodo:$('#fpPeriodo').value,periodo_dias:parseInt($('#fpDias').value)||30,
+    descricao:$('#fpDesc').value.trim(),
+    beneficios:$('#fpBen').value.split('\n').map(s=>s.trim()).filter(Boolean),
+    matricula:parseFloat($('#fpMat').value)||0,teste_gratis_dias:parseInt($('#fpTeste').value)||0,
+    cor:planoDraft.cor,destaque:planoDraft.destaque,ativo:planoDraft.ativo,ordem:planoDraft.ordem||0,
+  };
+  if(!row.nome||row.preco<=0){toast('Informe nome e valor do plano',true);return}
+  const btn=$('#fpSave');btn.disabled=true;btn.textContent='Salvando…';
+  try{
+    if(planoDraft.id)await sbUpdate('planos',planoDraft.id,row);else await sbInsert('planos',row);
+    await loadAll();closeSheet();render();toast('Plano salvo ✓');
+  }catch(e){toast(e.message,true);btn.disabled=false;btn.textContent='Salvar plano'}
+}
+async function togglePlanoAtivo(id){const p=planoById(id);try{await sbUpdate('planos',id,{ativo:!p.ativo});await loadAll();render()}catch(e){toast(e.message,true)}}
+async function excluirPlano(id){
+  if(state.assinaturas.some(a=>a.plano_id===id)){toast('Este plano já tem assinaturas. Desative em vez de excluir.',true);return}
+  if(!confirm('Excluir este plano?'))return;
+  try{await sbDelete('planos',id);await loadAll();render();toast('Plano excluído')}catch(e){toast(e.message,true)}
+}
+
+/* ---------- Assinantes ---------- */
+const POR_PAGINA=15;
+function setFiltroAssinantes(campo,valor){
+  state[campo]=valor;
+  if(campo==='filterCategoria'){
+    const p=planoById(state.filterPlano);
+    if(p&&catPlano(p)!==valor)state.filterPlano='';
+  }
+  state.paginaAssinantes=1;
+  vAssinantes();
+}
+function setPaginaAssinantes(n){state.paginaAssinantes=n;vAssinantes()}
+function botoesPagina(pagina,totalPaginas){
+  const nums=new Set([1,totalPaginas,pagina-1,pagina,pagina+1].filter(n=>n>=1&&n<=totalPaginas));
+  const ordenados=[...nums].sort((a,b)=>a-b);
+  let html=`<button ${pagina<=1?'disabled':''} onclick="setPaginaAssinantes(${pagina-1})" aria-label="Página anterior">‹</button>`;
+  let anterior=0;
+  for(const n of ordenados){
+    if(n-anterior>1)html+='<span class="dots">…</span>';
+    html+=`<button class="${n===pagina?'on':''}" onclick="setPaginaAssinantes(${n})">${n}</button>`;
+    anterior=n;
+  }
+  html+=`<button ${pagina>=totalPaginas?'disabled':''} onclick="setPaginaAssinantes(${pagina+1})" aria-label="Próxima página">›</button>`;
+  return html;
+}
+function vAssinantes(){
+  $('#topActions').innerHTML=can('assinantes_editar')?`<button class="btn" onclick="formAssinante()">+ Novo assinante</button>`:'';
+  const q=state.searchAssinante.toLowerCase();
+  const categorias=categoriasPlanos();
+  const planosFiltro=state.planos.filter(p=>!state.filterCategoria||catPlano(p)===state.filterCategoria);
+  const lista=state.assinantes.filter(a=>{
+    if(q&&!a.nome.toLowerCase().includes(q)&&!(a.telefone||'').includes(q))return false;
+    const p=planoDoAssinante(a);
+    if(state.filterPlano==='sem')return !p;
+    if(state.filterPlano)return !!p&&p.id===state.filterPlano;
+    if(state.filterCategoria)return !!p&&catPlano(p)===state.filterCategoria;
+    return true;
+  });
+  const totalPaginas=Math.max(1,Math.ceil(lista.length/POR_PAGINA));
+  if(state.paginaAssinantes>totalPaginas)state.paginaAssinantes=totalPaginas;
+  if(state.paginaAssinantes<1)state.paginaAssinantes=1;
+  const pagina=state.paginaAssinantes;
+  const inicio=(pagina-1)*POR_PAGINA;
+  const paginaLista=lista.slice(inicio,inicio+POR_PAGINA);
+  const contagens=contagemPorCategoria();
+  const semAssinatura=state.assinantes.filter(a=>!planoDoAssinante(a)).length;
+  $('#view').innerHTML=`
+    ${contagens.length?`<div class="catsummary">
+      <button class="chip ${!state.filterCategoria&&!state.filterPlano?'on':''}" onclick="state.filterPlano='';setFiltroAssinantes('filterCategoria','')">Todos · ${state.assinantes.length}</button>
+      ${contagens.map(([c,n])=>`<button class="chip ${state.filterCategoria===c?'on':''}" onclick="setFiltroAssinantes('filterCategoria','${esc(c).replace(/'/g,"\\'")}')">${esc(c)} · ${n}</button>`).join('')}
+      ${semAssinatura?`<button class="chip ${state.filterPlano==='sem'?'on':''}" onclick="setFiltroAssinantes('filterPlano','sem')">Sem assinatura · ${semAssinatura}</button>`:''}
+    </div>`:''}
+    <div class="toolbar">
+      <div class="grow"><input placeholder="🔎 Buscar por nome ou telefone…" value="${esc(state.searchAssinante)}" oninput="state.searchAssinante=this.value;state.paginaAssinantes=1;vAssinantesKeepFocus(this)"></div>
+      <select onchange="setFiltroAssinantes('filterCategoria',this.value)" aria-label="Filtrar por categoria">
+        <option value="">Todas as categorias</option>
+        ${categorias.map(c=>`<option value="${esc(c)}" ${state.filterCategoria===c?'selected':''}>${esc(c)}</option>`).join('')}
+      </select>
+      <select onchange="setFiltroAssinantes('filterPlano',this.value)" aria-label="Filtrar por plano">
+        <option value="">Todos os planos</option>
+        ${planosFiltro.map(p=>`<option value="${p.id}" ${state.filterPlano===p.id?'selected':''}>${esc(p.nome)}</option>`).join('')}
+        <option value="sem" ${state.filterPlano==='sem'?'selected':''}>Sem assinatura</option>
+      </select>
+    </div>
+    ${!state.assinantes.length?emptyState('👥','Nenhum assinante ainda','Cadastre o primeiro cliente e assine ele em um plano. A primeira cobrança é gerada automaticamente.','+ Cadastrar assinante','formAssinante()')
+    :!lista.length?emptyState('🔎','Nenhum assinante neste filtro','Tente outra categoria, plano ou busca.','','')
+    :`<div class="tablewrap"><table><thead><tr><th>Assinante</th><th>Categoria / Plano</th><th>Contato</th><th>Status</th><th></th></tr></thead><tbody>
+      ${paginaLista.map(a=>{const p=planoDoAssinante(a);const[cls,lbl]=statusAssinante(a);return `
+      <tr><td><b>${esc(a.nome)}</b>${a.email?`<div style="color:var(--mut);font-size:12.5px">${esc(a.email)}</div>`:''}</td>
+      <td>${p?`${catPlano(p)?`<span class="chip blue">${esc(catPlano(p))}</span> `:''}<span style="color:var(--mut)">${esc(p.nome)}</span>`:'<span style="color:var(--mut)">—</span>'}</td>
+      <td style="color:var(--mut)">${esc(a.telefone||'—')}</td>
+      <td><span class="chip ${cls}">${lbl}</span></td>
+      <td style="text-align:right;white-space:nowrap"><button class="btn ghost small" onclick="fichaAssinante('${a.id}')">Abrir ficha</button></td></tr>`}).join('')}
+    </tbody></table></div>
+    <div class="pager">
+      <span class="info">Mostrando ${lista.length?inicio+1:0}–${inicio+paginaLista.length} de ${lista.length} assinante(s) · ${POR_PAGINA} por página</span>
+      ${totalPaginas>1?`<div class="pages">${botoesPagina(pagina,totalPaginas)}</div>`:''}
+    </div>`}`;
+}
+function vAssinantesKeepFocus(el){const v=el.value,pos=el.selectionStart;vAssinantes();const n=document.querySelector('.toolbar input');n.focus();n.setSelectionRange(pos,pos)}
+function formAssinante(id){
+  const a=id?assinanteById(id):{nome:'',telefone:'',email:'',cpf:'',observacoes:''};
+  openSheet(`
+    <h2>${id?'Editar assinante':'Novo assinante'}</h2><p class="sub">Dados do cliente da loja.</p>
+    <label>Nome completo</label><input id="faNome" value="${esc(a.nome)}" placeholder="Nome do cliente">
+    <div class="frow">
+      <div><label>WhatsApp</label><input id="faTel" value="${esc(a.telefone||'')}" placeholder="(14) 99999-9999"></div>
+      <div><label>CPF (opcional)</label><input id="faCpf" value="${esc(a.cpf||'')}" placeholder="000.000.000-00"></div>
+    </div>
+    <label>E-mail (opcional)</label><input id="faEmail" type="email" value="${esc(a.email||'')}" placeholder="cliente@email.com">
+    <label>Observações</label><textarea id="faObs" rows="2">${esc(a.observacoes||'')}</textarea>
+    <div class="acts"><button class="btn ghost" onclick="closeSheet()">Cancelar</button><button class="btn" id="faSave" onclick="salvarAssinante('${id||''}')">Salvar</button></div>`);
+}
+async function salvarAssinante(id){
+  const row={nome:$('#faNome').value.trim(),telefone:$('#faTel').value.trim(),email:$('#faEmail').value.trim(),cpf:$('#faCpf').value.trim(),observacoes:$('#faObs').value.trim()};
+  if(!row.nome){toast('Informe o nome do assinante',true);return}
+  const btn=$('#faSave');btn.disabled=true;btn.textContent='Salvando…';
+  try{
+    const saved=id?await sbUpdate('assinantes',id,row):await sbInsert('assinantes',row);
+    await loadAll();render();toast('Assinante salvo ✓');
+    if(!id)fichaAssinante(saved.id);else closeSheet();
+  }catch(e){toast(e.message,true);btn.disabled=false;btn.textContent='Salvar'}
+}
+let novaAuto={on:false,metodo:'pix_automatico'};
+function fichaAssinante(id){
+  novaAuto={on:false,metodo:'pix_automatico'};
+  const a=assinanteById(id);const s=assinaturaVigente(id);const p=s?planoById(s.plano_id):null;
+  const [autoCls,autoLbl]=autoLabel(s,a);
+  const[cls,lbl]=statusAssinante(a);
+  const historico=state.cobrancas.filter(c=>c.assinante_id===id).slice().reverse().slice(0,8);
+  const planosAtivos=state.planos.filter(x=>x.ativo);
+  openSheet(`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div><h2>${esc(a.nome)}</h2><p class="sub">${esc(a.telefone||'')}${a.email?' · '+esc(a.email):''}</p></div>
+      <span class="chip ${cls}">${lbl}</span>
+    </div>
+    ${s&&p?`
+      <div class="card" style="margin-top:18px;--pc:${esc(p.cor||'#c6f135')}">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <b style="font-size:17px">${esc(p.nome)}</b><span class="money">${BRL(p.preco)}/${periodoLabel(p)}</span>
+        </div>
+        <p style="color:var(--mut);font-size:13.5px;margin-top:7px">Desde ${fmtDate(s.inicio)} · próximo vencimento <b style="color:var(--txt)">${fmtDate(s.proximo_vencimento)}</b></p>
+        <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="chip ${autoCls}">${autoLbl}</span>
+          ${s.cobranca_automatica?`<span style="color:var(--mut);font-size:12.5px">via ${gatewayLabel(s.gateway)} · opcional, pode desligar quando quiser</span>`
+          :'<span style="color:var(--mut);font-size:12.5px">paga manualmente (Pix, boleto ou link)</span>'}
+        </div>
+        ${can('assinantes_editar')?`<div style="display:flex;gap:8px;margin-top:15px;flex-wrap:wrap">
+          ${s.status==='ativa'?`<button class="btn ghost small" onclick="mudarAssinatura('${s.id}','pausada','${id}')">⏸ Pausar</button>`:''}
+          ${s.status==='pausada'?`<button class="btn small" onclick="mudarAssinatura('${s.id}','ativa','${id}')">▶ Retomar</button>`:''}
+          <button class="btn ghost small" onclick="renovarAssinatura('${s.id}','${id}')">🔄 Renovar agora</button>
+          <button class="btn ghost small" onclick="formCobrancaAutomatica('${s.id}','${id}')">${s.cobranca_automatica?'⚙️ Cobrança automática':'⚡ Ativar cobrança automática'}</button>
+          <button class="btn danger small" onclick="cancelarAssinatura('${s.id}','${id}')">Cancelar assinatura</button>
+        </div>`:''}
+      </div>`
+    :`
+      <label style="margin-top:20px">Assinar em um plano</label>
+      ${!can('assinantes_editar')?'<p style="color:var(--mut);font-size:14px">Você não tem permissão para criar assinaturas.</p>':planosAtivos.length?`
+        <select id="fsPlano">${planosAtivos.map(x=>`<option value="${x.id}">${esc(x.nome)} — ${BRL(x.preco)}/${periodoLabel(x)}${x.teste_gratis_dias?` (${x.teste_gratis_dias} dias grátis)`:''}</option>`).join('')}</select>
+        <div class="switch"><div><b>⚡ Cobrança automática (opcional)</b>
+          <p>Desligado = o aluno paga manualmente por Pix, boleto ou link. Ninguém é obrigado a aderir.</p></div>
+          <button class="tgl" onclick="novaAuto.on=!novaAuto.on;this.classList.toggle('on');document.querySelector('#fsAutoMetodoWrap').style.display=novaAuto.on?'block':'none'"></button></div>
+        <div id="fsAutoMetodoWrap" style="display:none">
+          <label>Método automático</label>
+          <select id="fsAutoMetodo" onchange="novaAuto.metodo=this.value">
+            <option value="pix_automatico">⚡ Pix Automático (aluno autoriza uma vez no banco dele)</option>
+            <option value="cartao_recorrente">💳 Cartão recorrente (débito mensal no cartão)</option>
+          </select>
+        </div>
+        <button class="btn" style="width:100%;margin-top:14px;padding:15px" onclick="criarAssinatura('${id}')">Assinar e gerar primeira cobrança</button>`
+      :`<p style="color:var(--mut);font-size:14px;line-height:1.6">Nenhum plano ativo. Crie um plano primeiro na aba Planos.</p>`}
+    `}
+    ${historico.length?`<label style="margin-top:22px">Últimas cobranças</label>
+      ${historico.map(c=>`<div class="rowline"><div><b>${BRL(c.valor)}</b><div class="mut">vence ${fmtDate(c.vencimento)}${c.status==='paga'?' · pago em '+fmtDate(c.pago_em):''}</div></div>
+      ${c.status==='paga'?'<span class="chip ok">Paga</span>':c.vencimento<todayISO()?'<span class="chip bad">Vencida</span>':'<span class="chip warn">Pendente</span>'}</div>`).join('')}`:''}
+    <div class="acts">
+      ${can('assinantes_editar')?`<button class="btn ghost" onclick="formAssinante('${id}')">Editar dados</button>`:''}
+      <button class="btn" onclick="closeSheet()">Fechar</button>
+    </div>`);
+}
+async function gerarCobranca(assinatura,plano,vencimento,extra){
+  const valor=Number(plano.preco)+(extra?Number(plano.matricula||0):0);
+  return sbInsert('cobrancas',{assinatura_id:assinatura.id,assinante_id:assinatura.assinante_id,plano_id:plano.id,valor,vencimento,status:'pendente'});
+}
+async function criarAssinatura(assinanteId){
+  const plano=planoById($('#fsPlano').value);if(!plano)return;
+  try{
+    const hoje=todayISO();
+    const venc=addDays(hoje,plano.teste_gratis_dias||0);
+    const s=await sbInsert('assinaturas',{assinante_id:assinanteId,plano_id:plano.id,status:'ativa',inicio:hoje,proximo_vencimento:addDays(venc,periodoDias(plano)),
+      cobranca_automatica:!!novaAuto.on,
+      metodo_automatico:novaAuto.on?novaAuto.metodo:'',
+      gateway:novaAuto.on?(Pagamentos.provedorAtivo()||(novaAuto.metodo==='pix_automatico'?'asaas':'mercado_pago')):''});
+    await gerarCobranca(s,plano,venc,true);
+    await loadAll();render();fichaAssinante(assinanteId);toast('Assinatura criada, cobrança gerada ✓');
+  }catch(e){toast(e.message,true)}
+}
+let autoDraft=null;
+function formCobrancaAutomatica(assinaturaId,assinanteId){
+  const s=assinaturaById(assinaturaId);const a=assinanteById(assinanteId);
+  autoDraft={assinaturaId,assinanteId,on:!!s.cobranca_automatica};
+  openSheet(`
+    <h2>⚡ Cobrança automática</h2>
+    <p class="sub">Opcional, sem obrigatoriedade: ${esc(a.nome.split(' ')[0])} pode continuar pagando manualmente por Pix, boleto ou link quando quiser.</p>
+    <div class="switch"><div><b>Cobrar automaticamente</b>
+      <p>No vencimento, o valor é debitado sozinho e a baixa é automática.</p></div>
+      <button class="tgl ${autoDraft.on?'on':''}" onclick="autoDraft.on=!autoDraft.on;this.classList.toggle('on');document.querySelector('#faAutoCampos').style.display=autoDraft.on?'block':'none'"></button></div>
+    <div id="faAutoCampos" style="display:${autoDraft.on?'block':'none'}">
+      <label>Método</label>
+      <select id="faMetodo" onchange="document.querySelector('#faCartaoCampos').style.display=this.value==='cartao_recorrente'?'block':'none';document.querySelector('#faPixCampos').style.display=this.value==='pix_automatico'?'block':'none'">
+        <option value="pix_automatico" ${s.metodo_automatico!=='cartao_recorrente'?'selected':''}>⚡ Pix Automático</option>
+        <option value="cartao_recorrente" ${s.metodo_automatico==='cartao_recorrente'?'selected':''}>💳 Cartão recorrente</option>
+      </select>
+      <label>Gateway que vai debitar</label>
+      <select id="faGateway">${GATEWAYS_AUTO.map(([k,l])=>`<option value="${k}" ${s.gateway===k?'selected':''}>${l}</option>`).join('')}</select>
+      <div id="faPixCampos" style="display:${s.metodo_automatico==='cartao_recorrente'?'none':'block'}">
+        <div class="note">O aluno autoriza o Pix Automático <b>uma única vez no banco dele</b> (pelo link/QR do gateway). Depois disso, cada mensalidade é debitada sozinha — e ele pode revogar quando quiser.</div>
+        <label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--txt);cursor:pointer">
+          <input type="checkbox" id="faPixAutorizado" style="width:19px;height:19px;accent-color:var(--volt)" ${a.pix_automatico_autorizado?'checked':''}>
+          Aluno já autorizou no banco dele</label>
+      </div>
+      <div id="faCartaoCampos" style="display:${s.metodo_automatico==='cartao_recorrente'?'block':'none'}">
+        <div class="frow">
+          <div><label>Bandeira</label><input id="faBandeira" value="${esc(a.cartao_bandeira||'')}" placeholder="ex.: Visa, Master"></div>
+          <div><label>Últimos 4 dígitos</label><input id="faFinal" maxlength="4" inputmode="numeric" value="${esc(a.cartao_final||'')}" placeholder="1234"></div>
+        </div>
+        <div class="note">🔒 Nunca guarde número completo nem CVV aqui. O cartão de verdade fica tokenizado no gateway (campo <b>cartao_token</b> é preenchido pela integração); no painel só bandeira + últimos 4 dígitos.</div>
+      </div>
+    </div>
+    <div class="acts"><button class="btn ghost" onclick="fichaAssinante('${assinanteId}')">Voltar</button>
+    <button class="btn" id="faAutoSave" onclick="salvarCobrancaAutomatica()">Salvar</button></div>`);
+}
+async function salvarCobrancaAutomatica(){
+  const {assinaturaId,assinanteId,on}=autoDraft;
+  const metodo=on?$('#faMetodo').value:'';
+  const final=($('#faFinal')?.value||'').replace(/\D/g,'');
+  if(on&&metodo==='cartao_recorrente'&&final&&final.length!==4){
+    toast('Informe só os últimos 4 dígitos do cartão',true);return}
+  const btn=$('#faAutoSave');btn.disabled=true;btn.textContent='Salvando…';
+  try{
+    await sbUpdate('assinaturas',assinaturaId,{
+      cobranca_automatica:on,metodo_automatico:metodo,
+      gateway:on?$('#faGateway').value:''});
+    if(on){
+      await sbUpdate('assinantes',assinanteId,{
+        pix_automatico_autorizado:metodo==='pix_automatico'?!!$('#faPixAutorizado')?.checked:false,
+        cartao_bandeira:metodo==='cartao_recorrente'?$('#faBandeira').value.trim():'',
+        cartao_final:metodo==='cartao_recorrente'?final:'',
+      });
+    }
+    await loadAll();render(true);fichaAssinante(assinanteId);
+    toast(on?'Cobrança automática ativada ⚡':'Cobrança automática desligada — volta ao manual');
+  }catch(e){toast(e.message,true);btn.disabled=false;btn.textContent='Salvar'}
+}
+async function mudarAssinatura(id,status,assinanteId){
+  try{await sbUpdate('assinaturas',id,{status});await loadAll();render();fichaAssinante(assinanteId);toast(status==='pausada'?'Assinatura pausada':'Assinatura retomada ✓')}catch(e){toast(e.message,true)}
+}
+async function renovarAssinatura(id,assinanteId){
+  const s=state.assinaturas.find(x=>x.id===id);const p=planoById(s.plano_id);
+  try{
+    await gerarCobranca(s,p,todayISO(),false);
+    await sbUpdate('assinaturas',id,{status:'ativa',proximo_vencimento:addDays(s.proximo_vencimento>todayISO()?s.proximo_vencimento:todayISO(),periodoDias(p))});
+    await loadAll();render();fichaAssinante(assinanteId);toast('Renovado, nova cobrança gerada ✓');
+  }catch(e){toast(e.message,true)}
+}
+async function cancelarAssinatura(id,assinanteId){
+  if(!confirm('Cancelar esta assinatura? As cobranças pendentes dela serão canceladas.'))return;
+  try{
+    await sbUpdate('assinaturas',id,{status:'cancelada',cancelada_em:new Date().toISOString()});
+    const pend=state.cobrancas.filter(c=>c.assinatura_id===id&&c.status==='pendente');
+    for(const c of pend)await sbUpdate('cobrancas',c.id,{status:'cancelada'});
+    await loadAll();render();fichaAssinante(assinanteId);toast('Assinatura cancelada');
+  }catch(e){toast(e.message,true)}
+}
+
+/* ---------- Cobranças ---------- */
+function vCobrancas(){
+  $('#topActions').innerHTML=can('cobrancas_baixar')
+    ?`<button class="btn ghost" onclick="processarAutomaticas()">⚡ Processar automáticas</button>`:'';
+  const hoje=todayISO();
+  const f=state.filterCobranca;
+  const lista=state.cobrancas.filter(c=>
+    f==='todas'?c.status!=='cancelada':
+    f==='pendentes'?c.status==='pendente'&&c.vencimento>=hoje:
+    f==='vencidas'?c.status==='pendente'&&c.vencimento<hoje:
+    f==='automaticas'?cobrancaEhAutomatica(c):
+    c.status==='paga').slice().reverse();
+  const vencidas=state.cobrancas.filter(c=>c.status==='pendente'&&c.vencimento<hoje);
+  $('#view').innerHTML=`
+    ${vencidas.length?`<div class="card" style="border-color:rgba(255,92,92,.45);margin-bottom:16px"><b style="color:var(--red)">⚠️ ${vencidas.length} cobrança(s) vencida(s)</b><span style="color:var(--mut)"> — total de ${BRL(vencidas.reduce((s,c)=>s+Number(c.valor),0))} em atraso. Use o botão WhatsApp para cobrar.</span></div>`:''}
+    <div class="toolbar"><div class="seg">
+      ${[['todas','Todas'],['pendentes','Pendentes'],['vencidas','Vencidas'],['automaticas','⚡ Automáticas'],['pagas','Pagas']].map(([v,l])=>`<button class="${f===v?'on':''}" onclick="state.filterCobranca='${v}';render()">${l}</button>`).join('')}
+    </div></div>
+    ${!lista.length?emptyState('🧾','Nenhuma cobrança aqui','Quando um cliente assinar um plano, as cobranças aparecem nesta lista.','','')
+    :`<div class="tablewrap"><table><thead><tr><th>Assinante</th><th>Vencimento</th><th>Plano</th><th>Valor</th><th>Status</th><th></th></tr></thead><tbody>
+      ${lista.map(c=>{const a=assinanteById(c.assinante_id);const p=planoById(c.plano_id);const venc=c.status==='pendente'&&c.vencimento<hoje;return `
+      <tr class="${venc?'overdue':''}">
+        <td><b>${esc(a?a.nome:'—')}</b></td>
+        <td style="color:${venc?'var(--red)':'var(--mut)'};font-weight:${venc?'800':'400'}">${fmtDate(c.vencimento)}</td>
+        <td style="color:var(--mut)">${esc(p?p.nome:'—')}</td>
+        <td class="money">${BRL(c.valor)}</td>
+        <td>${c.status==='paga'?'<span class="chip ok">Paga</span>':venc?'<span class="chip bad">Vencida</span>':'<span class="chip warn">Pendente</span>'}
+        ${cobrancaEhAutomatica(c)?'<div style="margin-top:5px"><span class="chip blue">⚡ débito automático</span></div>':''}</td>
+        <td style="text-align:right;white-space:nowrap">
+          ${c.status==='pendente'&&can('cobrancas_baixar')?`<button class="btn small" onclick="baixarCobranca('${c.id}')">✓ Baixa</button>
+          <button class="btn ghost small" onclick="copiarPix('${c.id}')">Pix copia e cola</button>
+          <button class="btn ghost small" onclick="cobrarWhats('${c.id}')">WhatsApp</button>`
+          :`<span style="color:var(--mut);font-size:12.5px">${c.pago_em?'pago '+fmtDate(c.pago_em):''}</span>`}
+        </td></tr>`}).join('')}
+    </tbody></table></div>`}`;
+}
+async function baixarCobranca(id){
+  try{
+    await sbUpdate('cobrancas',id,{status:'paga',pago_em:todayISO()});
+    await loadAll();render();toast('Pagamento confirmado ✓');
+  }catch(e){toast(e.message,true)}
+}
+function cobrarWhats(id){
+  const c=state.cobrancas.find(x=>x.id===id);const a=assinanteById(c.assinante_id);const p=planoById(c.plano_id);
+  const tel=(a?.telefone||'').replace(/\D/g,'');
+  if(!tel){toast('Este assinante não tem telefone cadastrado',true);return}
+  const loja=state.config.nome_loja||'nossa loja';
+  let msg=`Olá, ${a.nome.split(' ')[0]}! Tudo bem? Aqui é da ${loja}. Sua cobrança do ${p?p.nome:'plano'} de ${BRL(c.valor)} vence em ${fmtDate(c.vencimento)}.`;
+  const payload=gerarPixCopiaECola(c);
+  if(payload)msg+=` Pague pelo Pix copia e cola:\n${payload}`;
+  else if(state.config.chave_pix)msg+=` Para pagar pelo Pix, use a chave: ${state.config.chave_pix}`;
+  msg+=' Qualquer dúvida, é só chamar. Obrigado!';
+  window.open('https://wa.me/'+(tel.length<=11?'55'+tel:tel)+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+/* ---------- Vitrine (prévia do cliente) ---------- */
+function vVitrine(){
+  $('#topActions').innerHTML='';
+  const planos=state.planos.filter(p=>p.ativo).slice().sort((a,b)=>(b.destaque-a.destaque)||(a.ordem-b.ordem));
+  const cardPlano=p=>`
+        <div class="vplan" style="--pc:${esc(p.cor||'#c6f135')}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <b style="font-size:17px">${esc(p.nome)}</b>${p.destaque?'<span class="chip ok">⭐ Mais escolhido</span>':''}
+          </div>
+          <div class="price" style="font-size:32px;font-weight:900;letter-spacing:-.03em;margin:10px 0 2px">${BRL(p.preco)}<small style="font-size:14px;color:var(--mut);font-weight:600">/${periodoLabel(p)}</small></div>
+          ${Number(p.matricula)>0?`<div style="color:var(--mut);font-size:13px">+ ${BRL(p.matricula)} de matrícula</div>`:''}
+          ${p.teste_gratis_dias>0?`<div style="color:var(--volt);font-size:13px;font-weight:700;margin-top:3px">🎁 ${p.teste_gratis_dias} dias grátis para testar</div>`:''}
+          ${p.descricao?`<p style="color:var(--mut);font-size:14px;line-height:1.55;margin:10px 0">${esc(p.descricao)}</p>`:''}
+          ${(p.beneficios||[]).length?`<ul style="list-style:none;display:grid;gap:7px;margin-top:10px">${p.beneficios.map(b=>`<li style="font-size:14px;padding-left:24px;position:relative"><span style="position:absolute;left:0;color:var(--volt);font-weight:900">✓</span>${esc(b)}</li>`).join('')}</ul>`:''}
+          <button class="btn" onclick="toast('Na próxima etapa o cliente assina e paga por aqui 💳')">Assinar agora</button>
+        </div>`;
+  const categorias=[...new Set(planos.map(catPlano).filter(Boolean))];
+  let corpo;
+  if(!planos.length){
+    corpo='<p style="color:var(--mut);text-align:center;padding:30px 10px;line-height:1.6">Nenhum plano ativo ainda.<br>Crie um plano na aba Planos.</p>';
+  }else if(categorias.length){
+    corpo=categorias.map(c=>`<div class="vcat">${esc(c)}</div>`+planos.filter(p=>catPlano(p)===c).map(cardPlano).join('')).join('')
+      +(planos.some(p=>!catPlano(p))?'<div class="vcat">Outros planos</div>'+planos.filter(p=>!catPlano(p)).map(cardPlano).join(''):'');
+  }else{
+    corpo=planos.map(cardPlano).join('');
+  }
+  $('#view').innerHTML=`
+    <p style="color:var(--mut);font-size:14px;margin-bottom:18px;text-align:center">É assim que o cliente vai ver os planos no celular dele (front do cliente é a próxima etapa).</p>
+    <div class="phone"><div class="notch"></div>
+      <h2>${esc(state.config.nome_loja||'Minha Loja')}</h2>
+      <p class="psub">Escolha seu plano e comece hoje</p>
+      ${corpo}
+    </div>`;
+}
+
+/* ---------- Configurações ---------- */
+function vConfig(){
+  $('#topActions').innerHTML='';
+  const c=state.config;
+  $('#view').innerHTML=`
+    <div class="card" style="max-width:620px">
+      <b style="font-size:17px">Dados da loja</b>
+      <label>Nome da loja</label><input id="cfgNome" value="${esc(c.nome_loja||'')}" placeholder="ex.: Academia Forma">
+      <label>Chave Pix (para cobrança no WhatsApp)</label><input id="cfgPix" value="${esc(c.chave_pix||'')}" placeholder="CPF, e-mail, telefone ou chave aleatória">
+      <label>WhatsApp da loja</label><input id="cfgWhats" value="${esc(c.whatsapp||'')}" placeholder="(14) 99999-9999">
+      <button class="btn" id="cfgSave" style="width:100%;margin-top:22px;padding:15px" onclick="salvarConfig()">Salvar configurações</button>
+    </div>
+    <div class="card" style="max-width:620px;margin-top:16px">
+      <b style="font-size:17px">🔔 Régua de cobrança (lembretes)</b>
+      <p style="color:var(--mut);font-size:13.5px;line-height:1.6;margin-top:7px">
+        Vale para quem paga <b style="color:var(--txt)">manualmente</b> — cobrança automática é opcional e ninguém é obrigado a aderir.
+        Fluxo: lembrete antes do vencimento → aviso no dia → cobrança depois, sempre com o Pix copia e cola.
+      </p>
+      <div class="frow">
+        <div><label>Lembrar (dias antes)</label><input id="cfgLembreteAntes" type="number" min="0" max="30" value="${c.lembrete_dias_antes??3}"></div>
+        <div><label>Cobrar de novo (dias depois)</label><input id="cfgLembreteDepois" type="number" min="0" max="30" value="${c.lembrete_dias_depois??2}"></div>
+      </div>
+      <div class="switch"><div><b>Avisar no dia do vencimento</b><p>Mensagem no dia em que a cobrança vence</p></div>
+        <button class="tgl ${c.lembrete_no_vencimento!==false?'on':''}" id="cfgLembreteVenc" onclick="this.classList.toggle('on')"></button></div>
+      <div class="switch"><div><b>Enviar pelo WhatsApp</b><p>Com o Pix copia e cola já no valor exato</p></div>
+        <button class="tgl ${c.enviar_whatsapp!==false?'on':''}" id="cfgReguaWhats" onclick="this.classList.toggle('on')"></button></div>
+      <button class="btn" style="width:100%;margin-top:20px;padding:15px" onclick="salvarConfig()">Salvar régua de cobrança</button>
+      <p style="color:var(--mut);font-size:12.5px;line-height:1.6;margin-top:12px">O envio automático dos lembretes roda na Edge Function com cron (mesma ligação do pagamento online). Até lá, use o botão WhatsApp em Cobranças — e o botão “⚡ Processar automáticas” mostra quem seria lembrado/debitado hoje.</p>
+    </div>
+    <div class="card" style="max-width:620px;margin-top:16px">
+      <b style="font-size:17px">Conta</b>
+      <p style="color:var(--mut);font-size:14px;margin:8px 0 4px">Logado como <b style="color:var(--txt)">${esc(session?.username||'')}</b></p>
+      <label>Nova senha</label><input id="cfgSenha" type="password" placeholder="Digite a nova senha">
+      <button class="btn ghost" style="width:100%;margin-top:16px" onclick="trocarSenha()">Alterar minha senha</button>
+      <button class="btn danger" style="width:100%;margin-top:10px" onclick="doLogout()">Sair do painel</button>
+    </div>`;
+}
+async function salvarConfig(){
+  const row={nome_loja:$('#cfgNome').value.trim()||'Minha Loja',chave_pix:$('#cfgPix').value.trim(),whatsapp:$('#cfgWhats').value.trim(),
+    lembrete_dias_antes:parseInt($('#cfgLembreteAntes')?.value)||0,
+    lembrete_dias_depois:parseInt($('#cfgLembreteDepois')?.value)||0,
+    lembrete_no_vencimento:!!$('#cfgLembreteVenc')?.classList.contains('on'),
+    enviar_whatsapp:!!$('#cfgReguaWhats')?.classList.contains('on')};
+  const btn=$('#cfgSave');btn.disabled=true;btn.textContent='Salvando…';
+  try{
+    if(state.config.id)await sbUpdate('configuracoes',state.config.id,row);
+    else await sbInsert('configuracoes',row);
+    await loadAll();render();toast('Configurações salvas ✓');
+  }catch(e){toast(e.message,true);btn.disabled=false;btn.textContent='Salvar configurações'}
+}
+async function trocarSenha(){
+  const p=$('#cfgSenha').value;
+  if(p.length<6){toast('A senha precisa de pelo menos 6 caracteres',true);return}
+  try{
+    const r=await fetch(SUPABASE_URL+'/auth/v1/user',{method:'PUT',headers:headers(),body:JSON.stringify({password:p})});
+    if(!r.ok)throw new Error('Não foi possível alterar a senha');
+    $('#cfgSenha').value='';toast('Senha alterada ✓');
+  }catch(e){toast(e.message,true)}
+}
+
+
+/* ============================================================
+   USUÁRIOS E PERMISSÕES
+   ============================================================ */
+function permResumo(u){
+  if(u.super_admin)return 'SuperAdmin — acesso total';
+  const ativas=PERMISSOES.flatMap(([,itens])=>itens).filter(([k])=>(u.permissoes||{})[k]).map(([,l])=>l);
+  return ativas.length?ativas.length+' permissão(ões)':'Sem permissões';
+}
+function vUsuarios(){
+  $('#topActions').innerHTML=`<button class="btn" onclick="formUsuario()">+ Novo usuário</button>`;
+  $('#view').innerHTML=`
+    <p style="color:var(--mut);font-size:14px;margin-bottom:16px;line-height:1.6">Cada pessoa entra com <b style="color:var(--txt)">usuário e senha próprios</b> e só enxerga os módulos que você liberar. Usuário desativado não entra mais; ninguém é excluído.</p>
+    <div class="tablewrap"><table><thead><tr><th>Usuário</th><th>Acesso</th><th>Status</th><th></th></tr></thead><tbody>
+    ${state.usuarios.map(u=>`
+      <tr>
+        <td><b>${esc(u.nome||u.username)}</b><div style="color:var(--mut);font-size:12.5px">@${esc(u.username)}${state.profile&&u.id===state.profile.id?' · você':''}</div></td>
+        <td style="color:var(--mut)">${esc(permResumo(u))}</td>
+        <td>${u.ativo?'<span class="chip ok">Ativo</span>':'<span class="chip bad">Desativado</span>'}</td>
+        <td style="text-align:right;white-space:nowrap">
+          <button class="btn ghost small" onclick="formUsuario('${u.id}')">Permissões</button>
+          ${state.profile&&u.id!==state.profile.id?`<button class="btn ${u.ativo?'danger':'small'} small" onclick="toggleUsuarioAtivo('${u.id}')">${u.ativo?'Desativar':'Reativar'}</button>`:''}
+        </td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+}
+let usuarioDraft=null;
+function formUsuario(id){
+  const u=id?state.usuarios.find(x=>x.id===id):null;
+  usuarioDraft={id:id||null,permissoes:{...(u?.permissoes||{})},super_admin:!!u?.super_admin};
+  const souSuper=!!state.profile?.super_admin;
+  openSheet(`
+    <h2>${id?'Editar usuário':'Novo usuário'}</h2>
+    <p class="sub">${id?'Ajuste as permissões de cada módulo/função.':'A pessoa entra com esse usuário e senha, sem e-mail.'}</p>
+    ${id?`<label>Usuário</label><input value="@${esc(u.username)}" disabled>
+          <label>Nome</label><input id="fuNome" value="${esc(u.nome||'')}">`
+        :`<label>Nome da pessoa</label><input id="fuNome" placeholder="ex.: Samara">
+          <div class="frow">
+            <div><label>Usuário (login)</label><input id="fuUser" placeholder="ex.: samara" autocomplete="off"></div>
+            <div><label>Senha inicial</label><input id="fuPass" type="text" placeholder="mín. 6 caracteres" autocomplete="off"></div>
+          </div>`}
+    ${souSuper?`<div class="switch"><div><b>👑 SuperAdmin</b><p>Acesso total, incluindo usuários e integrações</p></div>
+      <button class="tgl ${usuarioDraft.super_admin?'on':''}" id="fuSuper" onclick="usuarioDraft.super_admin=!usuarioDraft.super_admin;this.classList.toggle('on')"></button></div>`:''}
+    <div id="fuPerms">
+    ${PERMISSOES.map(([grupo,itens])=>`
+      <div class="permgroup">${grupo}</div>
+      <div class="permgrid">${itens.map(([k,l])=>`
+        <label><input type="checkbox" data-perm="${k}" ${usuarioDraft.permissoes[k]?'checked':''}
+          onchange="usuarioDraft.permissoes['${k}']=this.checked">${l}</label>`).join('')}
+      </div>`).join('')}
+    </div>
+    <div class="acts"><button class="btn ghost" onclick="closeSheet()">Cancelar</button>
+    <button class="btn" id="fuSave" onclick="salvarUsuario()">${id?'Salvar permissões':'Criar usuário'}</button></div>`);
+}
+async function salvarUsuario(){
+  const btn=$('#fuSave');btn.disabled=true;btn.textContent='Salvando…';
+  try{
+    const nome=$('#fuNome').value.trim();
+    if(usuarioDraft.id){
+      await sbUpdate('usuarios',usuarioDraft.id,{nome,permissoes:usuarioDraft.permissoes,super_admin:usuarioDraft.super_admin});
+      toast('Permissões atualizadas ✓');
+    }else{
+      const username=$('#fuUser').value.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'');
+      const pass=$('#fuPass').value;
+      if(!username||pass.length<6){toast('Informe usuário e senha (mín. 6 caracteres)',true);btn.disabled=false;btn.textContent='Criar usuário';return}
+      if(state.usuarios.some(u=>u.username===username)){toast('Já existe um usuário com esse login',true);btn.disabled=false;btn.textContent='Criar usuário';return}
+      /* cria a conta no Auth sem derrubar a sessão atual */
+      const j=await authFetch('signup',{email:emailOf(username),password:pass});
+      const novoId=j.id||j.user?.id;
+      if(!novoId)throw new Error('Não consegui criar a conta. Confira se "Permitir que novos usuários se inscrevam" está ligado e "Confirmar e-mail" desligado no Supabase.');
+      await sbInsert('usuarios',{id:novoId,username,nome:nome||username,super_admin:usuarioDraft.super_admin,permissoes:usuarioDraft.permissoes,ativo:true});
+      toast('Usuário criado ✓ Passe o login e a senha para a pessoa.');
+    }
+    await loadAll();closeSheet();render();
+  }catch(e){
+    toast(/already registered|already exists/i.test(e.message)?'Esse usuário já existe no Auth. Escolha outro login.':e.message,true);
+    btn.disabled=false;btn.textContent=usuarioDraft.id?'Salvar permissões':'Criar usuário';
+  }
+}
+async function toggleUsuarioAtivo(id){
+  const u=state.usuarios.find(x=>x.id===id);
+  if(u.ativo&&!confirm('Desativar '+ (u.nome||u.username) +'? A pessoa não conseguirá mais entrar.'))return;
+  try{await sbUpdate('usuarios',id,{ativo:!u.ativo});await loadAll();render();toast(u.ativo?'Usuário desativado':'Usuário reativado ✓')}
+  catch(e){toast(e.message,true)}
+}
+
+/* ============================================================
+   INTEGRAÇÕES DE PAGAMENTO/BANCO (pré-implementadas)
+   Chaves ficam na tabela public.integracoes (RLS: só quem tem
+   a permissão "integracoes"/SuperAdmin). Chave secreta ideal é
+   no servidor (Edge Function) — ver README.
+   ============================================================ */
+const PROVEDORES=[
+ {id:'mercado_pago',nome:'Mercado Pago',ico:'🟦',desc:'Pix, cartão e boleto. Checkout por preferência + webhook de confirmação.',
+  campos:[['access_token','Access Token (secreto)','password'],['public_key','Public Key','text'],['webhook_url','URL do webhook (configurar no painel do MP)','text']]},
+ {id:'pix',nome:'Pix direto (seu banco)',ico:'⚡',desc:'Sem intermediário: gera o Pix copia e cola (BR Code) com o valor da cobrança.',
+  campos:[['chave','Chave Pix','text'],['recebedor','Nome do recebedor','text'],['cidade','Cidade','text'],['banco','Banco (opcional)','text']]},
+ {id:'stripe',nome:'Stripe',ico:'🟪',desc:'Cartão nacional e internacional, assinaturas recorrentes.',
+  campos:[['secret_key','Secret Key (secreta)','password'],['publishable_key','Publishable Key','text']]},
+ {id:'asaas',nome:'Asaas',ico:'🟩',desc:'Boleto, Pix e cartão com recorrência e régua de cobrança.',
+  campos:[['api_key','API Key (secreta)','password']]},
+ {id:'pagarme',nome:'Pagar.me',ico:'⬛',desc:'Cartão, Pix e boleto (Stone).',
+  campos:[['api_key','API Key (secreta)','password']]},
+];
+const integById=id=>state.integracoes.find(i=>i.provedor===id);
+const mascara=v=>v?'••••'+String(v).slice(-4):'';
+function vIntegracoes(){
+  $('#topActions').innerHTML='';
+  $('#view').innerHTML=`
+    <div class="note" style="margin:0 0 16px">🔒 As chaves ficam guardadas na tabela protegida do banco (só SuperAdmin ou quem tem a permissão <b>Integrações</b> enxerga). Chave secreta de verdade deve morar no servidor — ao ligar o pagamento online, as chamadas migram para uma Edge Function com webhook. O <b>Pix direto</b> já funciona de verdade nas Cobranças.</div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">
+    ${PROVEDORES.map(p=>{
+      const row=integById(p.id);const cfg=row?.config||{};
+      const configurado=p.campos.some(([k])=>cfg[k]);
+      const status=row?.ativo?'<span class="chip ok">Ativo</span>':configurado?'<span class="chip blue">Configurado</span>':'<span class="chip mut">Não configurado</span>';
+      return `<div class="card integ">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+          <b style="font-size:17px">${p.ico} ${p.nome}</b>${status}
+        </div>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:7px">${p.desc}</p>
+        ${p.campos.map(([k,l,t])=>`
+          <label>${l}</label>
+          <input id="ig-${p.id}-${k}" type="${t}" autocomplete="off"
+            placeholder="${cfg[k]?(t==='password'?mascara(cfg[k])+' (deixe vazio para manter)':esc(cfg[k])):'Cole aqui'}"
+            value="${t==='password'?'':esc(cfg[k]||'')}">`).join('')}
+        <div class="switch"><div><b>Integração ativa</b><p>Usar este provedor nas cobranças</p></div>
+          <button class="tgl ${row?.ativo?'on':''}" id="ig-${p.id}-ativo" onclick="this.classList.toggle('on')"></button></div>
+        <div class="acts">
+          <button class="btn small" onclick="salvarIntegracao('${p.id}')">Salvar</button>
+          <button class="btn ghost small" onclick="testarIntegracao('${p.id}')">Testar configuração</button>
+        </div>
+      </div>`}).join('')}
+    </div>`;
+}
+async function salvarIntegracao(pid){
+  const p=PROVEDORES.find(x=>x.id===pid);
+  const atual=integById(pid)?.config||{};
+  const config={...atual};
+  for(const [k,,t] of p.campos){
+    const v=$('#ig-'+pid+'-'+k).value.trim();
+    if(v)config[k]=v; else if(t!=='password')config[k]='';
+    /* campo secreto vazio = mantém o já salvo */
+  }
+  const ativo=$('#ig-'+pid+'-ativo').classList.contains('on');
+  try{
+    await sb('integracoes?on_conflict=provedor',{method:'POST',
+      headers:{Prefer:'resolution=merge-duplicates,return=representation'},
+      body:JSON.stringify({provedor:pid,ativo,config,updated_at:new Date().toISOString()})});
+    await loadAll();render();toast(p.nome+' salvo ✓');
+  }catch(e){toast(e.message,true)}
+}
+function testarIntegracao(pid){
+  const p=PROVEDORES.find(x=>x.id===pid);
+  const cfg=integById(pid)?.config||{};
+  const faltando=p.campos.filter(([k])=>k!=='webhook_url'&&k!=='banco'&&!cfg[k]&&!$('#ig-'+pid+'-'+k).value.trim());
+  if(faltando.length){toast('Falta preencher: '+faltando.map(([,l])=>l).join(', '),true);return}
+  toast(pid==='pix'?'Pix pronto: o copia e cola já sai nas Cobranças ✓'
+    :p.nome+': configuração completa e pronta para ligar (chamada real entra com o front do cliente + webhook).');
+}
+
+/* ---------- Pix copia e cola (BR Code / EMV) ---------- */
+function crc16(str){
+  let crc=0xFFFF;
+  for(let i=0;i<str.length;i++){
+    crc^=str.charCodeAt(i)<<8;
+    for(let j=0;j<8;j++)crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);
+    crc&=0xFFFF;
+  }
+  return crc.toString(16).toUpperCase().padStart(4,'0');
+}
+const emv=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+const semAcento=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').trim();
+function gerarPixCopiaECola(cobranca){
+  const cfg=integById('pix')?.config||{};
+  const chave=cfg.chave||state.config.chave_pix;
+  if(!chave)return '';
+  const nome=(semAcento(cfg.recebedor||state.config.nome_loja)||'LOJA').slice(0,25).toUpperCase();
+  const cidade=(semAcento(cfg.cidade)||'BRASIL').slice(0,15).toUpperCase();
+  const txid=('ASS'+String(cobranca.id||'').replace(/\D/g,'')).slice(0,25)||'ASSINATURA';
+  let payload=emv('00','01')
+    +emv('26',emv('00','br.gov.bcb.pix')+emv('01',chave))
+    +emv('52','0000')+emv('53','986')
+    +emv('54',Number(cobranca.valor).toFixed(2))
+    +emv('58','BR')+emv('59',nome)+emv('60',cidade)
+    +emv('62',emv('05',txid))
+    +'6304';
+  return payload+crc16(payload);
+}
+async function copiarPix(id){
+  const c=state.cobrancas.find(x=>x.id===id);
+  const payload=gerarPixCopiaECola(c);
+  if(!payload){toast('Configure a chave Pix em Integrações ou Configurações',true);return}
+  try{await navigator.clipboard.writeText(payload);toast('Pix copia e cola copiado ✓')}
+  catch(e){prompt('Copie o Pix copia e cola:',payload)}
+}
+
+/* ============================================================
+   CAMADA DE PAGAMENTOS (preparada — ligar com o front do cliente)
+   Cada provedor valida a configuração e marca onde entra a
+   chamada real à API + confirmação por webhook. A cobrança
+   guarda provedor/provedor_id/link_pagamento no banco.
+   ============================================================ */
+const Pagamentos={
+  provedorAtivo(){
+    const ordem=['mercado_pago','asaas','pagarme','stripe','pix'];
+    return ordem.find(pid=>integById(pid)?.ativo)||null;
+  },
+  async criarCobranca(provedor,cobranca){
+    const cfg=integById(provedor)?.config||{};
+    switch(provedor){
+      case 'pix':{
+        const payload=gerarPixCopiaECola(cobranca);
+        if(!payload)return{status:'erro',mensagem:'Chave Pix não configurada.'};
+        return{status:'preparado',provedor,link_pagamento:payload,
+          mensagem:'Pix copia e cola gerado. Confirmação é manual (baixa) até ligar o webhook do banco.'};
+      }
+      case 'mercado_pago':
+        if(!cfg.access_token)return{status:'erro',mensagem:'Access Token do Mercado Pago não configurado.'};
+        /* REAL: POST https://api.mercadopago.com/checkout/preferences
+           (Authorization: Bearer access_token) com items + external_reference=cobranca.id;
+           webhook em cfg.webhook_url confirma e dá baixa automática. Chamada deve
+           rodar numa Edge Function para não expor o token no navegador. */
+        return{status:'preparado',provedor,mensagem:'Mercado Pago pronto: falta ligar a criação da preferência + webhook na Edge Function.'};
+      case 'asaas':
+        if(!cfg.api_key)return{status:'erro',mensagem:'API Key do Asaas não configurada.'};
+        /* REAL: POST https://api.asaas.com/v3/payments (access_token: api_key),
+           billingType PIX|BOLETO|CREDIT_CARD, externalReference=cobranca.id. */
+        return{status:'preparado',provedor,mensagem:'Asaas pronto: falta ligar a criação da cobrança + webhook.'};
+      case 'pagarme':
+        if(!cfg.api_key)return{status:'erro',mensagem:'API Key do Pagar.me não configurada.'};
+        /* REAL: POST https://api.pagar.me/core/v5/orders (Basic auth com a api_key). */
+        return{status:'preparado',provedor,mensagem:'Pagar.me pronto: falta ligar a criação do pedido + webhook.'};
+      case 'stripe':
+        if(!cfg.secret_key)return{status:'erro',mensagem:'Secret Key da Stripe não configurada.'};
+        /* REAL: POST https://api.stripe.com/v1/checkout/sessions (Bearer secret_key). */
+        return{status:'preparado',provedor,mensagem:'Stripe pronta: falta ligar a sessão de checkout + webhook.'};
+      default:
+        return{status:'erro',mensagem:'Nenhuma integração ativa. Ative uma em Integrações.'};
+    }
+  },
+  /* ===== COBRANÇA AUTOMÁTICA (opcional) — motor preparado =====
+     Lista as cobranças vencendo/vencidas de assinaturas com
+     cobranca_automatica e mostra o que SERIA debitado. Nenhuma
+     cobrança real é feita aqui.
+     REAL (Edge Function + cron diário no Supabase):
+       - Pix Automático: Asaas (recorrência Pix) ou Efí (Pix Automático
+         BCB) debitam após a autorização única do aluno no banco dele;
+       - Cartão recorrente: Asaas/Mercado Pago cobram o cartao_token
+         salvo no gateway (nunca o número do cartão);
+       - webhook do gateway (PAYMENT_CONFIRMED / payment approved)
+         dá baixa automática em public.cobrancas e gera a próxima.
+     Quem não aderiu continua manual: Pix copia e cola, boleto ou
+     link + régua de lembretes no WhatsApp (configuracoes). */
+  processarCobrancasAutomaticas(){
+    const hoje=todayISO();
+    const debitos=state.cobrancas
+      .filter(c=>cobrancaEhAutomatica(c)&&c.vencimento<=hoje)
+      .map(c=>{
+        const s=assinaturaById(c.assinatura_id);const a=assinanteById(c.assinante_id);
+        return{cobranca:c,assinante:a,metodo:s.metodo_automatico,gateway:s.gateway||this.provedorAtivo()||'asaas',
+          pronto:s.metodo_automatico==='pix_automatico'?!!a?.pix_automatico_autorizado:!!a?.cartao_final,
+          acao:s.metodo_automatico==='pix_automatico'
+            ?(a?.pix_automatico_autorizado?'Debitar Pix Automático':'Aguardando autorização do aluno no banco')
+            :'Debitar cartão ••••'+(a?.cartao_final||'----')};
+      });
+    const cfg=state.config;
+    const lembretes=state.cobrancas.filter(c=>{
+      if(c.status!=='pendente'||cobrancaEhAutomatica(c))return false;
+      const dias=Math.round((new Date(c.vencimento+'T12:00:00')-new Date(hoje+'T12:00:00'))/86400000);
+      return dias===Number(cfg.lembrete_dias_antes??3)
+        ||(dias===0&&cfg.lembrete_no_vencimento!==false)
+        ||dias===-Number(cfg.lembrete_dias_depois??2);
+    }).map(c=>({cobranca:c,assinante:assinanteById(c.assinante_id),
+      quando:c.vencimento===hoje?'vence hoje':c.vencimento>hoje?'lembrete antes do vencimento':'cobrança após o vencimento'}));
+    return{debitos,lembretes,whatsapp:cfg.enviar_whatsapp!==false};
+  }
+};
+function processarAutomaticas(){
+  const{debitos,lembretes,whatsapp}=Pagamentos.processarCobrancasAutomaticas();
+  openSheet(`
+    <h2>⚡ Cobranças automáticas de hoje</h2>
+    <p class="sub">Prévia do motor automático — <b>nada é cobrado de verdade ainda</b>. O débito real entra com a Edge Function + webhook do gateway. Quem não aderiu segue manual, sem obrigatoriedade.</p>
+    <label style="margin-top:20px">Seriam debitadas (${debitos.length})</label>
+    ${debitos.length?debitos.map(d=>`<div class="rowline"><div><b>${esc(d.assinante?d.assinante.nome:'—')}</b>
+      <div class="mut">${esc(d.acao)} · via ${gatewayLabel(d.gateway)} · vence ${fmtDate(d.cobranca.vencimento)}</div></div>
+      <div style="display:flex;gap:8px;align-items:center">${d.pronto?'<span class="chip ok">Pronto</span>':'<span class="chip warn">Pendente</span>'}
+      <span class="money">${BRL(d.cobranca.valor)}</span></div></div>`).join('')
+    :'<p style="color:var(--mut);font-size:14px">Nenhuma cobrança automática vencendo hoje.</p>'}
+    <label style="margin-top:22px">Lembretes da régua hoje (${lembretes.length})${whatsapp?' · via WhatsApp':''}</label>
+    ${lembretes.length?lembretes.map(l=>`<div class="rowline"><div><b>${esc(l.assinante?l.assinante.nome:'—')}</b>
+      <div class="mut">${l.quando} · vence ${fmtDate(l.cobranca.vencimento)}</div></div>
+      <span class="money">${BRL(l.cobranca.valor)}</span></div>`).join('')
+    :'<p style="color:var(--mut);font-size:14px">Nenhum lembrete para hoje na régua configurada.</p>'}
+    <div class="acts"><button class="btn" onclick="closeSheet()">Fechar</button></div>`);
+}
+
+/* ---------- boot ---------- */
+async function enterApp(){
+  $('#login').style.display='none';$('#app').style.display='block';
+  $('#userName').textContent=state.profile?.nome||session?.username||'Admin';
+  $('#avatarLetter').textContent=(state.profile?.nome||session?.username||'A')[0].toUpperCase();
+  const roleEl=document.querySelector('.userchip div div:last-child');
+  if(roleEl)roleEl.textContent=state.profile?.super_admin?'SuperAdmin':'Equipe';
+  $('#view').innerHTML='<div class="empty"><div class="big">⏳</div><p>Carregando sua loja…</p></div>';
+  try{await loadAll();render()}
+  catch(e){
+    $('#view').innerHTML=emptyState('⚠️','Não consegui carregar os dados','Confira se o SQL do schema foi rodado no Supabase e se a URL/chave estão certas. Detalhe: '+esc(e.message),'Tentar de novo','enterApp()');
+  }
+}
+(async function boot(){
+  if(!configured())$('#setupWarn').style.display='block';
+  if(session?.access_token&&configured()){
+    if(await refreshSession()){
+      const prof=await ensureProfile().catch(()=>null);
+      if(prof&&prof.status==='ok'){state.profile=prof;enterApp();return}
+    }
+    session=null;localStorage.removeItem('assinaturas.auth.v1');
+  }
+  setInterval(()=>{if(session?.refresh_token)refreshSession()},45*60*1000);
+})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

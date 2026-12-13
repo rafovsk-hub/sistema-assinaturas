@@ -1,0 +1,6 @@
+# Sistema de Assinaturas — Worker só com arquivos estáticos (sem código de Worker)
+name = "sistema-assinaturas"
+compatibility_date = "2026-12-13"
+
+[assets]
+directory = "."
