@@ -164,7 +164,42 @@ main{max-width:1180px;margin:0 auto;padding:28px 20px 110px;width:100%}
 .toast.bad{background:var(--red);color:#fff;box-shadow:var(--shadow)}
 .bottomnav{display:none}
 footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--mut2);font-size:13px;text-align:center;line-height:1.7}
+
+/* ---------- tela de login (porta de entrada) ---------- */
+body.locked header,body.locked main,body.locked footer,body.locked .bottomnav{display:none!important}
+#gate{display:none}
+body.locked #gate{display:flex;position:fixed;inset:0;z-index:80;align-items:center;justify-content:center;padding:20px;overflow-y:auto;
+  background:radial-gradient(900px 560px at 85% -10%,rgba(200,243,29,.22),transparent 62%),
+  radial-gradient(760px 560px at -10% 110%,rgba(200,243,29,.12),transparent 62%),
+  radial-gradient(560px 380px at 50% 118%,rgba(76,195,255,.07),transparent 60%),var(--bg)}
+.gate-in{width:100%;max-width:440px;animation:fadeUp .5s ease both;position:relative}
+.gate-halo{position:absolute;inset:-70px -40px auto;height:280px;background:radial-gradient(circle,rgba(200,243,29,.26),transparent 65%);filter:blur(10px);pointer-events:none}
+.gate-brand{text-align:center;position:relative;margin-bottom:22px}
+.gate-brand .mark{width:72px;height:72px;margin:0 auto 14px;border-radius:22px;background:linear-gradient(150deg,#dcff4d,var(--volt) 55%,#8fce14);display:grid;place-items:center;font-weight:900;font-size:36px;color:#141a08;box-shadow:0 18px 44px rgba(200,243,29,.45);font-family:'Sora',sans-serif}
+.gate-brand h1{font-size:clamp(28px,6vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.gate-brand h1 em{color:var(--volt);font-style:normal;text-shadow:0 0 30px rgba(200,243,29,.45)}
+.gate-brand p{color:var(--mut);font-size:15px;margin-top:8px;line-height:1.55}
+.gate-card{background:linear-gradient(165deg,rgba(30,43,21,.94),rgba(14,20,12,.97));border:1px solid rgba(200,243,29,.28);border-radius:26px;padding:26px 24px 24px;box-shadow:var(--shadow);position:relative}
+.gate-card::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 42%);pointer-events:none}
+.gate-card>*{position:relative;z-index:1}
+.gate-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(8,12,7,.75);border:1px solid var(--line);border-radius:15px;padding:5px;margin-bottom:8px}
+.gate-tabs button{background:transparent;color:var(--mut);font-weight:800;font-size:15px;padding:12px;border-radius:11px;transition:.16s}
+.gate-tabs button.on{background:linear-gradient(150deg,#dcff4d,var(--volt) 60%,#a8dc12);color:#141a08;box-shadow:var(--glow)}
+.gate-card h2{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-top:14px}
+.gate-card .sub{color:var(--mut);font-size:14px;margin-top:4px;line-height:1.55}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:52px}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:rgba(200,243,29,.07);border:1px solid var(--line);color:var(--mut);width:40px;height:40px;border-radius:11px;font-size:17px;display:grid;place-items:center}
+.pw-eye:hover{color:var(--volt);border-color:rgba(200,243,29,.5)}
+.gate-forgot{display:block;margin:12px 0 0 auto;background:none;color:var(--mut);font-weight:700;font-size:13.5px}
+.gate-forgot:hover{color:var(--volt);text-decoration:underline}
+.gate-ok{background:rgba(200,243,29,.1);border:1px solid rgba(200,243,29,.4);color:#e6ffb0;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:16px;display:none;line-height:1.55}
+.gate-feats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px;position:relative}
+.gate-foot{text-align:center;color:var(--mut2);font-size:12.5px;margin-top:16px;line-height:1.6;position:relative}
+.spinner{width:44px;height:44px;margin:6px auto 14px;border-radius:50%;border:4px solid rgba(200,243,29,.18);border-top-color:var(--volt);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:900px){
+
   nav.top{display:none}
   main{padding:20px 16px 116px}
   .hero{padding:32px 24px;border-radius:24px}
@@ -178,7 +213,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--mut2);font
 @media(min-width:901px){.sheet{border-radius:26px;margin-bottom:4vh}.ov{align-items:center;padding:20px}main{padding-bottom:60px}.toast{bottom:34px}}
 </style>
 </head>
-<body>
+<body class="locked">
 <header>
   <div class="topin">
     <div class="logo"><div class="mark" id="logoMark">A</div><div><b id="storeName">Minha Loja</b><span>Planos &amp; Quadras</span></div></div>
@@ -191,6 +226,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--mut2);font
 <div class="bottomnav" id="bottomNav"></div>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
+<div id="gate"><div class="gate-in"><div class="gate-halo"></div><div class="gate-brand"><div class="mark" id="gateMark">A</div><h1 id="gateStoreName">Minha Loja</h1><p>Planos, quadras ao vivo e reserva online 🏐</p></div><div class="gate-card" style="text-align:center;padding:34px 24px"><div class="spinner"></div><p style="color:var(--mut);font-size:14.5px">Carregando…</p></div></div></div>
 <script>
 'use strict';
 const SUPABASE_URL = 'https://uyskdwddwlpclpwuauac.supabase.co';
@@ -254,7 +290,7 @@ async function refreshSession(){
   return false;
 }
 function doLogout(){session=null;state.perfil=null;state.assinaturas=[];state.cobrancas=[];state.minhasReservas=[];
-  localStorage.removeItem('loja.auth.v1');renderNav();go('inicio');toast('Você saiu da conta. Até logo! 👋')}
+  localStorage.removeItem('loja.auth.v1');closeSheet();showGate('login');toast('Você saiu da conta. Até logo! 👋')}
 
 /* ---------- carga pública ---------- */
 async function loadPublic(){
@@ -272,6 +308,8 @@ async function loadPublic(){
   const nome=state.config.nome_loja||'Minha Loja';
   $('#storeName').textContent=nome;
   $('#logoMark').textContent=(nome.trim()[0]||'A').toUpperCase();
+  const gn=$('#gateStoreName');if(gn)gn.innerHTML=esc(nome);
+  const gm=$('#gateMark');if(gm)gm.textContent=(nome.trim()[0]||'A').toUpperCase();
   document.title=nome+' — Planos e Quadras';
   $('#foot').innerHTML=esc(nome)+' · Planos, quadras e reservas online<br>Instale este app no celular ou computador para acesso rápido 📲';
 }
@@ -332,7 +370,7 @@ function renderNav(){
   $('#bottomNav').innerHTML=VIEWS.map(([id,ico,l])=>'<button class="'+(state.view===id?'on':'')+'" onclick="go(\''+id+'\')"><span class="ico">'+ico+'</span>'+l+'</button>').join('');
   $('#topActs').innerHTML=session
     ?'<div class="avatar" title="'+esc(session.email)+'">'+esc((session.nome||session.email||'C')[0].toUpperCase())+'</div><button class="btn ghost small" onclick="doLogout()">Sair</button>'
-    :'<button class="btn ghost small" onclick="openAuth(\'login\')">Entrar</button><button class="btn small" onclick="openAuth(\'register\')">Criar conta</button>';
+    :'<button class="btn ghost small" onclick="showGate(\'login\')">Entrar</button><button class="btn small" onclick="showGate(\'register\')">Criar conta</button>';
 }
 function go(view){state.view=view;renderNav();render();window.scrollTo({top:0,behavior:'smooth'})}
 function render(){
@@ -428,8 +466,8 @@ function statusChip(s){
 function viewConta(){
   if(!session)return '<section class="card empty" style="margin-top:24px"><div class="big">👤</div><h3>Sua conta</h3>'
     +'<p>Crie sua conta ou entre para assinar um plano, reservar quadra e acompanhar seus pagamentos.</p>'
-    +'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="openAuth(\'register\')">Criar conta</button>'
-    +'<button class="btn ghost" onclick="openAuth(\'login\')">Já tenho conta</button></div></section>';
+    +'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="showGate(\'register\')">Criar conta</button>'
+    +'<button class="btn ghost" onclick="showGate(\'login\')">Já tenho conta</button></div></section>';
   const nome=state.perfil?.nome||session.nome||session.email;
   let h='<section><div class="sec-head"><div><h2 style="font-size:32px">Olá, '+esc(String(nome).split(' ')[0])+'! 👋</h2><p>'+esc(session.email)+'</p></div>'
     +'<button class="btn ghost small" onclick="doLogout()">Sair da conta</button></div><div class="grid two"><div style="display:grid;gap:16px">';
@@ -502,6 +540,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 /* ---------- entrar / criar conta ---------- */
 let authMode='login',afterAuth=null;
 function openAuth(mode,next){
+  if(!session){afterAuth=next||null;showGate(mode);return}
   authMode=mode;afterAuth=next||null;
   const reg=mode==='register';
   openSheet('<h2>'+(reg?'Criar sua conta 🎉':'Bem-vindo de volta 👋')+'</h2>'
@@ -531,17 +570,18 @@ async function doAuth(){
       if(!nome)return fail('Digite seu nome para a arena saber quem é você.');
       j=await authFetch('signup',{email,password:pass,data:{nome,telefone:tel}});
       if(!j.access_token){
-        closeSheet();
         toast('Conta criada! Confirme pelo link enviado ao seu e-mail e depois entre aqui. 📩');
-        openAuth('login',afterAuth);return;
+        showGate('login');return;
       }
     }else{
       j=await authFetch('token?grant_type=password',{email,password:pass});
     }
     saveSession(j);
+    await loadPublic();
     await loadMine();
     if(authMode==='register'){try{await ensurePerfil()}catch(e){}}
-    renderNav();closeSheet();
+    state.carregando=false;
+    hideGate();renderNav();closeSheet();
     toast(authMode==='register'?'Conta criada! Bora jogar 🏐':'Olá de novo! 👋');
     const next=afterAuth;afterAuth=null;
     if(next)next();else render();
@@ -550,7 +590,7 @@ async function doAuth(){
 }
 function requireLogin(next){
   if(session)return true;
-  openAuth('register',next);
+  afterAuth=next||null;showGate('register');
   toast('Crie sua conta rapidinho para continuar 👇');
   return false;
 }
@@ -716,15 +756,86 @@ async function doReserve(quadraId){
   }
 }
 
+
+/* ---------- tela de login (porta de entrada) ---------- */
+function showGate(mode){
+  authMode=mode==='register'?'register':'login';
+  document.body.classList.add('locked');
+  const reg=authMode==='register';
+  const nome=state.config.nome_loja||'Minha Loja';
+  $('#gate').innerHTML='<div class="gate-in"><div class="gate-halo"></div>'
+    +'<div class="gate-brand"><div class="mark" id="gateMark">'+esc((nome.trim()[0]||'A').toUpperCase())+'</div>'
+    +'<h1 id="gateStoreName">'+esc(nome)+'</h1>'
+    +'<p>Planos de areia, quadras com status ao vivo<br>e reserva em poucos toques 🏐</p></div>'
+    +'<div class="gate-card">'
+    +'<div class="gate-tabs"><button class="'+(!reg?'on':'')+'" onclick="showGate(\'login\')">Entrar</button>'
+    +'<button class="'+(reg?'on':'')+'" onclick="showGate(\'register\')">Criar conta</button></div>'
+    +'<h2>'+(reg?'Criar sua conta 🎉':'Bem-vindo de volta 👋')+'</h2>'
+    +'<p class="sub">'+(reg?'Rapidinho: nome, e-mail e senha. Depois é só assinar e reservar.':'Entre para ver planos, quadras, suas assinaturas e reservas.')+'</p>'
+    +(reg?'<label>Seu nome</label><input id="auNome" autocomplete="name" placeholder="Nome e sobrenome">'
+        +'<label>WhatsApp (com DDD)</label><input id="auTel" autocomplete="tel" inputmode="tel" placeholder="(14) 99999-9999">':'')
+    +'<label>E-mail</label><input id="auEmail" type="email" autocomplete="email" placeholder="voce@email.com">'
+    +'<label>Senha</label><div class="pw-wrap"><input id="auPass" type="password" autocomplete="'+(reg?'new-password':'current-password')+'" placeholder="••••••••">'
+    +'<button class="pw-eye" type="button" onclick="togglePass()" title="Mostrar ou ocultar a senha">👁️</button></div>'
+    +(!reg?'<button class="gate-forgot" type="button" onclick="forgotPass()">Esqueci minha senha</button>':'')
+    +'<div class="err" id="auErr"></div><div class="gate-ok" id="auOk"></div>'
+    +'<button class="btn block" id="auBtn" style="margin-top:22px;padding:16px;font-size:16px" onclick="doAuth()">'
+    +(reg?'Criar conta e entrar':'Entrar na loja')+'</button>'
+    +'</div>'
+    +'<div class="gate-feats"><span class="chip ok">⭐ Planos online</span><span class="chip blue">🏐 Quadras ao vivo</span><span class="chip mut">⚡ Pix copia e cola</span></div>'
+    +'<p class="gate-foot">Instale este app no celular ou computador<br>para entrar com um toque 📲</p>'
+    +'</div>';
+  setTimeout(()=>{const el=$(reg?'#auNome':'#auEmail');if(el&&window.innerWidth>900)el.focus()},120);
+  const pw=$('#auPass');if(pw)pw.addEventListener('keydown',e=>{if(e.key==='Enter')doAuth()});
+}
+function hideGate(){document.body.classList.remove('locked');$('#gate').innerHTML=''}
+function togglePass(){const p=$('#auPass');if(p)p.type=p.type==='password'?'text':'password'}
+async function forgotPass(){
+  const email=($('#auEmail')?.value||'').trim().toLowerCase();
+  const err=$('#auErr'),ok=$('#auOk');
+  err.style.display='none';ok.style.display='none';
+  if(!email){err.textContent='Digite seu e-mail no campo acima e toque em "Esqueci minha senha" de novo.';err.style.display='block';return}
+  try{
+    await authFetch('recover',{email});
+    ok.textContent='📩 Se esse e-mail tiver conta, enviamos um link para redefinir a senha. Confira sua caixa de entrada (e o spam).';
+    ok.style.display='block';
+  }catch(e){err.textContent=e.message;err.style.display='block'}
+}
+async function loadBranding(){
+  try{
+    const cfg=await sbGet('loja_publico');
+    if(cfg&&cfg[0]){state.config={...state.config,...cfg[0]};state.configOk=true}
+    const nome=state.config.nome_loja||'Minha Loja';
+    const gn=$('#gateStoreName');if(gn)gn.innerHTML=esc(nome);
+    const gm=$('#gateMark');if(gm)gm.textContent=(nome.trim()[0]||'A').toUpperCase();
+    document.title=nome+' — Planos e Quadras';
+  }catch(e){}
+}
+async function validateSession(){
+  if(!session?.access_token)return false;
+  try{
+    const r=await fetch(SUPABASE_URL+'/auth/v1/user',{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+session.access_token}});
+    if(r.ok)return true;
+    if(r.status===401&&session.refresh_token)return await refreshSession();
+    return false;
+  }catch(e){return true} /* sem rede: mantém a sessão e revela (PWA offline) */
+}
+
 /* ---------- início ---------- */
 (async function init(){
-  renderNav();render();
-  await loadPublic();
-  if(session)await loadMine();
-  state.carregando=false;
-  renderNav();render();
-  setInterval(async()=>{await loadPublic();if(state.view==='inicio'||state.view==='quadras')render()},60000);
   if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
+  await loadBranding();
+  if(session&&await validateSession()){
+    await loadPublic();
+    await loadMine();
+    state.carregando=false;
+    hideGate();renderNav();render();
+  }else{
+    session=null;localStorage.removeItem('loja.auth.v1');
+    state.carregando=false;
+    showGate('login');
+  }
+  setInterval(async()=>{if(!session)return;await loadPublic();if(state.view==='inicio'||state.view==='quadras')render()},60000);
 })();
 </script>
 </body>
