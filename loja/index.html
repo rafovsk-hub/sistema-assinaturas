@@ -638,8 +638,8 @@ function viewConta(){
   h+='</div>';
   /* perfil */
   h+='<div class="card"><h3 style="font-size:19px">👤 Meus dados</h3>'
-    +'<label>Nome</label><input id="pfNome" value="'+esc(state.perfil?.nome||session.nome||'')+'" placeholder="Seu nome">'
-    +'<label>WhatsApp (com DDD)</label><input id="pfTel" value="'+esc(state.perfil?.telefone||session.telefone||'')+'" placeholder="(14) 99999-9999" inputmode="tel">'
+    +'<label>Nome</label><input id="pfNome" autocomplete="name" value="'+esc(state.perfil?.nome||session.nome||'')+'" placeholder="Seu nome">'
+    +'<label>WhatsApp (com DDD)</label><input id="pfTel" autocomplete="tel" value="'+esc(state.perfil?.telefone||session.telefone||'')+'" placeholder="(14) 99999-9999" inputmode="tel">'
     +'<label>E-mail</label><input value="'+esc(session.email)+'" disabled>'
     +'<button class="btn block" style="margin-top:20px" onclick="savePerfil()">Salvar dados</button>'
     +(state.config.whatsapp?'<div style="margin-top:12px">'+whatsBtn('Olá! Sou '+(state.perfil?.nome||session.nome||'cliente')+' e preciso de ajuda com minha conta.','Falar com a arena')+'</div>':'')
@@ -663,9 +663,21 @@ async function cancelReserve(id){
 
 /* ---------- modal ---------- */
 function openSheet(html){$('#sheet').innerHTML=html;$('#ov').classList.add('open')}
+/* Só fecha clicando de verdade no fundo (clique começa e termina nele):
+   selecionar/copiar texto arrastando e soltar fora não fecha.
+   Ctrl/Cmd+C/V/X/A/Z nunca fecham nem disparam atalhos. */
+let ovDownOnBackdrop=false;
 function closeSheet(){$('#ov').classList.remove('open')}
-$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('#ov').addEventListener('mousedown',e=>{ovDownOnBackdrop=(e.target.id==='ov')});
+$('#ov').addEventListener('touchstart',e=>{ovDownOnBackdrop=(e.target.id==='ov')},{passive:true});
+$('#ov').addEventListener('click',e=>{
+  if(e.target.id==='ov'&&ovDownOnBackdrop)closeSheet();
+  ovDownOnBackdrop=false;
+});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='Escape'&&$('#ov').classList.contains('open'))closeSheet();
+});
 
 /* ---------- entrar / criar conta ---------- */
 let authMode='login',afterAuth=null;

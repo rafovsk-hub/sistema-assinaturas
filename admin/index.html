@@ -334,6 +334,12 @@ td{padding:9px 10px;font-size:13.5px}
   .btn{min-height:42px}
   .bars{height:112px}
 }
+/* autopreenchimento de textos já escritos */
+.ac-wrap{position:relative}
+.ac-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:80;background:linear-gradient(170deg,#18230f,#0d130a);border:1px solid rgba(200,243,29,.35);border-radius:12px;box-shadow:0 18px 44px rgba(0,0,0,.6);overflow:hidden;max-height:240px;overflow-y:auto}
+.ac-head{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--volt);padding:9px 12px 5px}
+.ac-item{display:block;width:100%;text-align:left;background:transparent;color:var(--txt);font-size:13.5px;line-height:1.45;padding:9px 12px;white-space:pre-wrap;word-break:break-word;border-top:1px solid rgba(198,241,53,.08)}
+.ac-item:hover,.ac-item:focus{background:rgba(200,243,29,.1);color:var(--volt)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -583,9 +589,83 @@ function statusQuadra(q,agora=new Date()){
   return{cls:'ok',cor:'var(--volt)',label:'🟢 Livre',detalhe:doDia.length?'sem mais reservas hoje':'nenhuma reserva hoje'};
 }
 function toast(msg,bad){const t=$('#toast');t.textContent=msg;t.className='toast show'+(bad?' bad':'');setTimeout(()=>t.className='toast',3200)}
-function openSheet(html){$('#sheet').innerHTML=html;$('#ov').classList.add('open')}
-function closeSheet(){$('#ov').classList.remove('open')}
-$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
+/* ---------- autopreenchimento de textos já escritos ----------
+   Lembra (neste aparelho) os textos descritivos já digitados e sugere
+   da próxima vez. Nunca guarda senha, Pix, CPF, telefone ou e-mail. */
+const AC_CAMPOS={
+  fqNome:{key:'quadra-nome',seeds:()=>state.quadras.map(q=>q.nome)},
+  fqObs:{key:'quadra-obs',seeds:()=>state.quadras.map(q=>q.observacoes)},
+  frObs:{key:'reserva-obs',seeds:()=>state.reservas.map(r=>r.observacoes)},
+  fpNome:{key:'plano-nome',seeds:()=>state.planos.map(x=>x.nome)},
+  fpCategoria:{key:'plano-categoria',seeds:()=>[...CATEGORIAS_SUGERIDAS,...categoriasPlanos()]},
+  fpDesc:{key:'plano-descricao',seeds:()=>state.planos.map(x=>x.descricao)},
+  fpBen:{key:'plano-beneficios',seeds:()=>state.planos.map(x=>(x.beneficios||[]).join('\n'))},
+  faNome:{key:'assinante-nome',seeds:()=>state.assinantes.map(a=>a.nome)},
+  faObs:{key:'assinante-obs',seeds:()=>state.assinantes.map(a=>a.observacoes)},
+  cfgNome:{key:'loja-nome',seeds:()=>[state.config.nome_loja]},
+};
+function acHistorico(key){try{const v=JSON.parse(localStorage.getItem('sa-autocomplete:v1:'+key)||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[]}catch(e){return[]}}
+function acSalvar(key,valor){valor=String(valor||'').trim();if(!valor||valor.length>2000)return;
+  try{const h=acHistorico(key).filter(x=>x.toLowerCase()!==valor.toLowerCase());h.unshift(valor);
+  localStorage.setItem('sa-autocomplete:v1:'+key,JSON.stringify(h.slice(0,30)))}catch(e){}}
+function acSugestoes(cfg){const seen=new Set(),out=[];let seeds=[];try{seeds=cfg.seeds()||[]}catch(e){}
+  for(const v of [...acHistorico(cfg.key),...seeds]){const t=String(v||'').trim();if(!t)continue;
+    const k=t.toLowerCase();if(seen.has(k))continue;seen.add(k);out.push(t)}
+  return out.slice(0,30)}
+function acSalvarTodos(){document.querySelectorAll('input,textarea').forEach(el=>{const cfg=AC_CAMPOS[el.id];if(cfg)acSalvar(cfg.key,el.value)})}
+function acLigar(el,cfg){
+  if(!el||el.dataset.ac)return;el.dataset.ac='1';el.setAttribute('autocomplete','off');
+  const salvar=()=>acSalvar(cfg.key,el.value);
+  el.addEventListener('blur',salvar);
+  el.addEventListener('change',salvar);
+  if(el.tagName==='INPUT'){
+    let dl=el.list;
+    if(!dl){const antigo=document.getElementById('ac-'+cfg.key);if(antigo)antigo.remove();
+      dl=document.createElement('datalist');dl.id='ac-'+cfg.key;document.body.appendChild(dl);el.setAttribute('list',dl.id)}
+    const preencher=()=>{dl.innerHTML=acSugestoes(cfg).map(v=>'<option value="'+esc(v)+'">').join('')};
+    preencher();el.addEventListener('focus',preencher);
+  }else{
+    const wrap=document.createElement('div');wrap.className='ac-wrap';
+    el.parentNode.insertBefore(wrap,el);wrap.appendChild(el);
+    const list=document.createElement('div');list.className='ac-list';list.style.display='none';wrap.appendChild(list);
+    const fechar=()=>{list.style.display='none'};
+    const mostrar=()=>{
+      const q=el.value.trim().toLowerCase();
+      const itens=acSugestoes(cfg).filter(v=>v.toLowerCase()!==q&&(!q||v.toLowerCase().includes(q))).slice(0,6);
+      if(!itens.length){fechar();return}
+      list.innerHTML='<div class="ac-head">Textos já usados — toque para preencher</div>'
+        +itens.map(v=>'<button type="button" class="ac-item">'+esc(v)+'</button>').join('');
+      list.style.display='block';
+      list.querySelectorAll('.ac-item').forEach((b,i)=>b.addEventListener('mousedown',ev=>{
+        ev.preventDefault();el.value=itens[i];salvar();fechar();el.focus();
+        el.dispatchEvent(new Event('input',{bubbles:true}))}));
+    };
+    el.addEventListener('focus',mostrar);
+    el.addEventListener('input',mostrar);
+    el.addEventListener('blur',()=>setTimeout(fechar,150));
+    el.addEventListener('keydown',e=>{if(e.key==='Escape'&&list.style.display!=='none'){e.stopPropagation();fechar()}});
+  }
+}
+function ligarAutocomplete(raiz){(raiz||document).querySelectorAll('input,textarea').forEach(el=>{
+  const cfg=AC_CAMPOS[el.id];if(cfg)acLigar(el,cfg)})}
+
+/* ---------- modal ----------
+   Só fecha clicando de verdade no fundo: o clique precisa COMEÇAR e
+   TERMINAR no fundo. Arrastar para selecionar/copiar texto e soltar
+   fora do card não fecha mais. Ctrl/Cmd+C/V/X/A/Z nunca fecham. */
+let ovDownOnBackdrop=false;
+function openSheet(html){$('#sheet').innerHTML=html;$('#ov').classList.add('open');ligarAutocomplete($('#sheet'))}
+function closeSheet(){acSalvarTodos();$('#ov').classList.remove('open')}
+$('#ov').addEventListener('mousedown',e=>{ovDownOnBackdrop=(e.target.id==='ov')});
+$('#ov').addEventListener('touchstart',e=>{ovDownOnBackdrop=(e.target.id==='ov')},{passive:true});
+$('#ov').addEventListener('click',e=>{
+  if(e.target.id==='ov'&&ovDownOnBackdrop)closeSheet();
+  ovDownOnBackdrop=false;
+});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='Escape'&&$('#ov').classList.contains('open'))closeSheet();
+});
 
 
 /* ---------- navegação / render ---------- */
@@ -604,6 +684,7 @@ function render(manterScroll){
   const n=NAV.find(x=>x.id===state.view);
   $('#pageTitle').textContent=n.label;$('#pageSub').textContent=n.sub;
   ({dashboard:vDashboard,planos:vPlanos,assinantes:vAssinantes,cobrancas:vCobrancas,quadras:vQuadras,vitrine:vVitrine,usuarios:vUsuarios,integracoes:vIntegracoes,config:vConfig}[state.view]||vDashboard)();
+  ligarAutocomplete($('#view'));
   if(!manterScroll)window.scrollTo({top:0});
   /* status das quadras ao vivo: atualiza a cada minuto sem roubar a tela */
   clearInterval(state._quadTimer);
@@ -812,7 +893,7 @@ function formReserva(){
     </select>
     <div class="frow">
       <div><label>Nome do cliente</label><input id="frNome" placeholder="Nome de quem reservou"></div>
-      <div><label>WhatsApp</label><input id="frTel" placeholder="(14) 99999-9999"></div>
+      <div><label>WhatsApp</label><input id="frTel" autocomplete="tel" inputmode="tel" placeholder="(14) 99999-9999"></div>
     </div>
     <div class="frow">
       <div><label>Data</label><input id="frData" type="date" value="${state.dataReservas||todayISO()}"></div>
@@ -1049,10 +1130,10 @@ function formAssinante(id){
     <h2>${id?'Editar assinante':'Novo assinante'}</h2><p class="sub">Dados do cliente da loja.</p>
     <label>Nome completo</label><input id="faNome" value="${esc(a.nome)}" placeholder="Nome do cliente">
     <div class="frow">
-      <div><label>WhatsApp</label><input id="faTel" value="${esc(a.telefone||'')}" placeholder="(14) 99999-9999"></div>
-      <div><label>CPF (opcional)</label><input id="faCpf" value="${esc(a.cpf||'')}" placeholder="000.000.000-00"></div>
+      <div><label>WhatsApp</label><input id="faTel" autocomplete="tel" inputmode="tel" value="${esc(a.telefone||'')}" placeholder="(14) 99999-9999"></div>
+      <div><label>CPF (opcional)</label><input id="faCpf" autocomplete="off" inputmode="numeric" value="${esc(a.cpf||'')}" placeholder="000.000.000-00"></div>
     </div>
-    <label>E-mail (opcional)</label><input id="faEmail" type="email" value="${esc(a.email||'')}" placeholder="cliente@email.com">
+    <label>E-mail (opcional)</label><input id="faEmail" type="email" autocomplete="email" value="${esc(a.email||'')}" placeholder="cliente@email.com">
     <label>Observações</label><textarea id="faObs" rows="2">${esc(a.observacoes||'')}</textarea>
     <div class="acts"><button class="btn ghost" onclick="closeSheet()">Cancelar</button><button class="btn" id="faSave" onclick="salvarAssinante('${id||''}')">Salvar</button></div>`);
 }
@@ -1316,8 +1397,8 @@ function vConfig(){
     <div class="card" style="max-width:620px">
       <b style="font-size:17px">Dados da loja</b>
       <label>Nome da loja</label><input id="cfgNome" value="${esc(c.nome_loja||'')}" placeholder="ex.: Academia Forma">
-      <label>Chave Pix (para cobrança no WhatsApp)</label><input id="cfgPix" value="${esc(c.chave_pix||'')}" placeholder="CPF, e-mail, telefone ou chave aleatória">
-      <label>WhatsApp da loja</label><input id="cfgWhats" value="${esc(c.whatsapp||'')}" placeholder="(14) 99999-9999">
+      <label>Chave Pix (para cobrança no WhatsApp)</label><input id="cfgPix" autocomplete="off" value="${esc(c.chave_pix||'')}" placeholder="CPF, e-mail, telefone ou chave aleatória">
+      <label>WhatsApp da loja</label><input id="cfgWhats" autocomplete="tel" inputmode="tel" value="${esc(c.whatsapp||'')}" placeholder="(14) 99999-9999">
       <button class="btn" id="cfgSave" style="width:100%;margin-top:22px;padding:15px" onclick="salvarConfig()">Salvar configurações</button>
     </div>
     <div class="card" style="max-width:620px;margin-top:16px">
@@ -1340,7 +1421,7 @@ function vConfig(){
     <div class="card" style="max-width:620px;margin-top:16px">
       <b style="font-size:17px">Conta</b>
       <p style="color:var(--mut);font-size:14px;margin:8px 0 4px">Logado como <b style="color:var(--txt)">${esc(session?.username||'')}</b></p>
-      <label>Nova senha</label><input id="cfgSenha" type="password" placeholder="Digite a nova senha">
+      <label>Nova senha</label><input id="cfgSenha" type="password" autocomplete="new-password" placeholder="Digite a nova senha">
       <button class="btn ghost" style="width:100%;margin-top:16px" onclick="trocarSenha()">Alterar minha senha</button>
       <button class="btn danger" style="width:100%;margin-top:10px" onclick="doLogout()">Sair do painel</button>
     </div>`;
