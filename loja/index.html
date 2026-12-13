@@ -211,6 +211,136 @@ body.locked #gate{display:flex;position:fixed;inset:0;z-index:80;align-items:cen
   .bottomnav button.on{background:linear-gradient(150deg,#dcff4d,var(--volt));color:#141a08;box-shadow:var(--glow)}
 }
 @media(min-width:901px){.sheet{border-radius:26px;margin-bottom:4vh}.ov{align-items:center;padding:20px}main{padding-bottom:60px}.toast{bottom:34px}}
+
+/* ===== densidade compacta (mobile + desktop) ===== */
+:root{--radius:14px;--shadow:0 14px 32px rgba(0,0,0,.5);--glow:0 7px 22px rgba(200,243,29,.24)}
+body{font-size:14.5px;line-height:1.45}
+::-webkit-scrollbar{width:8px;height:8px}
+input,select,textarea{font-size:14.5px;border-radius:10px;padding:9px 11px}
+label{font-size:10.5px;margin:10px 0 4px}
+.btn{border-radius:11px;padding:10px 16px;font-size:14px;min-height:40px;gap:7px}
+.btn.small{padding:7px 12px;font-size:12.5px;border-radius:9px;min-height:34px}
+.btn.block{padding:12px}
+.chip{padding:3px 9px;font-size:11.5px;gap:5px}
+.dot{width:8px;height:8px;flex-basis:8px}
+.topin{padding:10px 18px;gap:12px}
+.logo{gap:9px}
+.logo .mark{width:34px;height:34px;flex-basis:34px;border-radius:10px;font-size:17px}
+.logo b{font-size:15px}.logo span{font-size:9.5px}
+nav.top{gap:3px}
+nav.top button{font-size:13.5px;padding:8px 13px;border-radius:10px}
+.topacts{gap:7px}
+.avatar{width:32px;height:32px;flex-basis:32px;font-size:13px}
+main{padding:20px 18px 96px}
+.hero{border-radius:20px;padding:30px 28px}
+.hero .kick{font-size:11px;padding:5px 11px;gap:6px}
+.hero h1{font-size:clamp(26px,4.2vw,40px);margin:13px 0 9px;max-width:600px}
+.hero p{font-size:14.5px;line-height:1.55;max-width:520px}
+.hero .acts{gap:8px;margin-top:18px}
+.hero .acts .btn{padding:12px 20px;font-size:14.5px}
+.sec{margin-top:28px}
+.sec-head{gap:10px;margin-bottom:12px}
+.sec-head h2{font-size:22px}
+.sec-head p{font-size:13px;margin-top:2px}
+.grid{gap:12px}
+.card{padding:15px}
+.cats{gap:6px;margin-bottom:12px}
+.cats .chip{font-size:12.5px;padding:7px 13px}
+.plans{grid-template-columns:repeat(auto-fill,minmax(238px,1fr))}
+.plan .tag{top:12px;right:12px}
+.plan h3{font-size:17px;padding-right:76px}
+.plan .cat{font-size:10.5px;margin-bottom:5px}
+.plan .price{font-size:30px;margin:9px 0 1px}
+.plan .price small{font-size:12.5px}
+.plan .desc{font-size:13px;line-height:1.5;margin:7px 0}
+.plan ul{margin:9px 0;gap:5px}
+.plan li{font-size:13px;padding-left:20px}
+.plan .meta{font-size:12px}
+.plan .btn{margin-top:13px}
+.quadgrid{grid-template-columns:repeat(auto-fill,minmax(228px,1fr))}
+.court h3{font-size:16px}
+.court .st{font-size:20px;margin:8px 0 1px;gap:8px}
+.court .stsub{font-size:12.5px;line-height:1.45}
+.court .valor{margin-top:10px;font-size:14px}
+.court .valor b{font-size:18px}
+.court .valor span{font-size:12px}
+.court .obs{font-size:12px;line-height:1.5;margin-top:6px}
+.slots{gap:5px;margin-top:10px}
+.slot{font-size:11.5px;padding:5px 8px;border-radius:8px}
+.court .btn{margin-top:13px}
+.empty{padding:34px 16px}
+.empty .big{font-size:34px;margin-bottom:8px}
+.empty h3{font-size:17px;margin-bottom:5px}
+.empty p{font-size:13px;margin-bottom:14px;line-height:1.5}
+.note,.warnbox{border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55;margin-top:11px}
+.rowline{gap:9px;padding:10px 0}
+.rowline b{font-size:14px}.rowline .mut{font-size:12px;margin-top:1px;line-height:1.45}
+.rowline .acts{gap:7px}
+.sheet{border-radius:20px 20px 0 0;max-width:540px;padding:20px 20px 26px}
+.sheet h2{font-size:19px}.sheet .sub{font-size:13px;margin-top:3px;line-height:1.5}
+.frow{gap:10px}
+.sheet .acts{gap:8px;margin-top:16px}
+.sheet .acts .btn{padding:12px;min-width:140px}
+.err,.gate-ok{border-radius:10px;padding:10px 12px;font-size:13px;margin-top:12px;line-height:1.5}
+.linkbtn{font-size:13px;margin-top:13px}
+.payopt{gap:11px;border-radius:13px;padding:12px;margin-top:10px}
+.payopt .ico{font-size:21px}
+.payopt b{font-size:14.5px}
+.payopt p{font-size:12.5px;line-height:1.5;margin-top:2px}
+.payopt .btn{margin-top:9px}
+.pixcode{border-radius:10px;padding:10px;font-size:11.5px;line-height:1.55;margin-top:10px;max-height:90px}
+.sumline{gap:9px;padding:7px 0;font-size:13.5px}
+.toast{bottom:88px;padding:10px 16px;border-radius:11px;font-size:13.5px}
+footer{padding:0 18px 28px;font-size:12px;line-height:1.6}
+body.locked #gate{padding:16px}
+.gate-in{max-width:400px}
+.gate-brand{margin-bottom:16px}
+.gate-brand .mark{width:56px;height:56px;margin-bottom:10px;border-radius:17px;font-size:28px}
+.gate-brand h1{font-size:clamp(24px,5vw,31px)}
+.gate-brand p{font-size:13.5px;margin-top:6px;line-height:1.5}
+.gate-card{border-radius:20px;padding:20px 18px}
+.gate-tabs{gap:5px;border-radius:12px;padding:4px;margin-bottom:6px}
+.gate-tabs button{font-size:14px;padding:10px;border-radius:9px;min-height:42px}
+.gate-card h2{font-size:18px;margin-top:11px}
+.gate-card .sub{font-size:13px;margin-top:3px;line-height:1.5}
+.pw-wrap input{padding-right:48px}
+.pw-eye{width:36px;height:36px;border-radius:9px;font-size:15px}
+.gate-forgot{margin-top:10px;font-size:13px}
+.gate-feats{gap:6px;margin-top:14px}
+.gate-foot{font-size:12px;margin-top:12px;line-height:1.55}
+.spinner{width:36px;height:36px;margin:4px auto 11px;border-width:3px}
+@media(max-width:1024px){
+  .two{grid-template-columns:1fr}
+  main{padding:18px 16px 96px}
+}
+@media(max-width:900px){
+  main{padding:16px 14px 100px}
+  .hero{padding:24px 20px;border-radius:18px}
+  .bottomnav{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));border-radius:18px;padding:5px}
+  .bottomnav button{font-size:10.5px;padding:6px 2px;border-radius:12px;gap:2px;min-height:48px}
+  .bottomnav button .ico{font-size:17px}
+  .sheet{border-radius:20px 20px 0 0}
+}
+@media(max-width:640px){
+  body{font-size:14px}
+  input,select,textarea{font-size:16px;padding:10px 11px}
+  .topin{padding:9px 14px}
+  main{padding:14px 12px 96px}
+  .grid{gap:10px}.card{padding:13px}
+  .hero{padding:20px 16px}
+  .hero h1{font-size:25px}
+  .hero p{font-size:13.5px}
+  .sec{margin-top:22px}
+  .sec-head h2{font-size:20px}
+  .plans,.quadgrid{grid-template-columns:1fr}
+  .sheet{padding:18px 16px 22px}
+  .gate-brand .mark{width:50px;height:50px;font-size:25px}
+  .gate-card{padding:18px 16px}
+  .btn{min-height:42px}
+  footer{padding-bottom:24px}
+}
+@media(min-width:901px){.sheet{border-radius:20px}main{padding-bottom:48px}.toast{bottom:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="locked">

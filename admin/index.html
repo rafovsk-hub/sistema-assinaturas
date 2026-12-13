@@ -212,6 +212,129 @@ tr.overdue td{background:rgba(255,92,92,.05)}
   th:nth-child(3),td:nth-child(3){display:none}
 }
 @media(min-width:901px){.sheet{border-radius:26px;margin-bottom:4vh}.ov{align-items:center;padding:20px}}
+
+/* ===== densidade compacta (mobile + desktop) ===== */
+:root{--radius:14px;--shadow:0 14px 32px rgba(0,0,0,.5);--glow:0 7px 22px rgba(200,243,29,.24)}
+body{font-size:14.5px;line-height:1.45}
+::-webkit-scrollbar{width:8px;height:8px}
+input,select,textarea{font-size:14.5px;border-radius:10px;padding:9px 11px}
+label{font-size:10.5px;margin:10px 0 4px}
+.btn{border-radius:11px;padding:10px 16px;font-size:14px;min-height:40px}
+.btn.small{padding:7px 11px;font-size:12.5px;border-radius:9px;min-height:34px}
+.chip{padding:3px 9px;font-size:11.5px;gap:5px}
+aside{width:216px;flex:0 0 216px;padding:16px 12px;gap:3px}
+.logo{gap:9px;padding:2px 6px 14px}
+.logo .mark{width:34px;height:34px;border-radius:10px;font-size:17px}
+.logo b{font-size:15px}.logo span{font-size:9.5px}
+nav button{gap:9px;font-size:13.5px;padding:9px 11px;border-radius:10px}
+nav .ico{font-size:15px;width:19px}
+.sidefoot{padding-top:10px}
+.userchip{gap:8px;padding:4px 6px;font-size:13px}
+.avatar{width:30px;height:30px;font-size:13px}
+main{padding:20px 24px 64px;max-width:1280px}
+.topbar{gap:10px;margin-bottom:16px}
+.topbar h1{font-size:clamp(21px,2.6vw,26px)}
+.topbar p{font-size:13px;margin-top:2px}
+.grid{gap:12px}
+.card{padding:15px}
+.kpi .lbl{font-size:10.5px}
+.kpi .val{font-size:clamp(22px,2.4vw,27px);margin:5px 0 2px}
+.kpi .sub{font-size:12px}
+.bars{gap:8px;height:128px;margin-top:12px}
+.bar{gap:5px}.bar .col{max-width:44px;border-radius:8px 8px 3px 3px}
+.bar span{font-size:10.5px}
+.rowline{gap:9px;padding:9px 0}
+.rowline b{font-size:14px}.rowline .mut{font-size:12px;margin-top:1px}
+.empty{padding:34px 16px}
+.empty .big{font-size:34px;margin-bottom:8px}
+.empty h3{font-size:17px;margin-bottom:5px}
+.empty p{font-size:13px;margin-bottom:14px;line-height:1.5}
+.toolbar{gap:8px;margin-bottom:12px}
+.seg{border-radius:10px;padding:3px}
+.seg button{font-size:12.5px;padding:6px 11px;border-radius:7px}
+.plans{grid-template-columns:repeat(auto-fill,minmax(232px,1fr))}
+.plan h3{font-size:16.5px}
+.plan .price{font-size:28px;margin:8px 0 1px}
+.plan .price small{font-size:12.5px}
+.plan .desc{font-size:13px;line-height:1.5;margin:7px 0}
+.plan ul{margin:9px 0;gap:5px}
+.plan li{font-size:13px;padding-left:20px}
+.plan .acts{gap:7px;margin-top:12px}
+th{font-size:10px;padding:8px 10px}
+td{padding:9px 10px;font-size:13.5px}
+.sheet{border-radius:20px 20px 0 0;max-width:560px;padding:20px 20px 26px}
+.sheet h2{font-size:19px}.sheet .sub{font-size:13px;margin-top:3px}
+.frow{gap:10px}
+.switch{gap:10px;border-radius:11px;padding:10px 12px;margin-top:10px}
+.switch b{font-size:13.5px}.switch p{font-size:12px}
+.tgl{width:46px;height:27px;flex:0 0 46px}
+.tgl::after{width:21px;height:21px}.tgl.on::after{left:22px}
+.colors{gap:8px}.colors button{width:32px;height:32px;border-radius:10px}
+.sheet .acts{gap:8px;margin-top:16px}
+.sheet .acts .btn{padding:12px}
+#login{padding:16px}
+.logincard{max-width:380px;border-radius:20px;padding:26px 24px}
+.logincard .mark{width:48px;height:48px;border-radius:14px;font-size:23px;margin-bottom:14px}
+.logincard h1{font-size:23px}
+.logincard p{font-size:13.5px;margin:6px 0;line-height:1.5}
+.logincard .btn{padding:13px;margin-top:16px;font-size:15px}
+.err,.setupwarn,.note{border-radius:10px;padding:10px 12px;font-size:13px;margin-top:12px;line-height:1.5}
+.linkbtn{font-size:13px;margin-top:13px}
+.phone{width:min(340px,100%);border-radius:34px;padding:14px}
+.phone .notch{width:88px;margin-bottom:11px}
+.phone h2{font-size:20px}.phone .psub{font-size:12.5px;margin:4px 0 13px}
+.vplan{border-radius:16px;padding:15px;margin-bottom:10px}
+.vplan .btn{margin-top:11px}
+.permgrid{gap:6px}
+.permgrid label{gap:7px;border-radius:10px;padding:8px 10px;font-size:12.5px}
+.permgrid input{width:17px;height:17px;flex:0 0 17px}
+.permgroup{font-size:11px;margin:13px 0 2px}
+.integ .acts{gap:7px;margin-top:12px}
+.catsummary{gap:6px;margin-bottom:11px}
+.catsummary .chip{font-size:12px;padding:5px 11px}
+.toolbar select{min-width:150px}
+.pager{gap:9px;margin-top:12px}
+.pager .info{font-size:12.5px}
+.pager .pages button{font-size:12.5px;min-width:34px;height:34px;border-radius:9px}
+.vcat{font-size:13px;margin:14px 2px 8px;gap:8px}
+.quadgrid{grid-template-columns:repeat(auto-fill,minmax(208px,1fr))}
+.court h3{font-size:15.5px}
+.court .st{font-size:19px;margin:7px 0 1px}
+.agenda-quadra{margin-top:13px}
+.agenda-quadra>h4{font-size:14px}
+.slot{gap:9px;padding:8px 0}
+.slot .hora{font-size:14px}.slot .acts{gap:6px}
+.toast{bottom:84px;padding:10px 16px;border-radius:11px;font-size:13.5px}
+@media(max-width:1024px){
+  aside{width:196px;flex-basis:196px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr}
+  main{padding:18px 18px 64px}
+}
+@media(max-width:900px){
+  main{padding:16px 14px 96px}
+  .kpi .val{font-size:21px}
+  .topbar h1{font-size:22px}
+  .bottomnav{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));border-radius:18px;padding:5px}
+  .bottomnav button{flex:1 0 54px;font-size:10px;padding:6px 2px;border-radius:12px;gap:2px;min-height:48px}
+  .bottomnav button .ico{font-size:17px}
+  .sheet{border-radius:20px 20px 0 0}
+}
+@media(max-width:640px){
+  body{font-size:14px}
+  input,select,textarea{font-size:16px;padding:10px 11px}
+  main{padding:14px 12px 92px}
+  .grid{gap:10px}.card{padding:13px}
+  .kpis{gap:10px}
+  .plans,.quadgrid{grid-template-columns:1fr}
+  .toolbar .grow{min-width:140px}
+  td{padding:8px;font-size:13px}th{padding:7px 8px}
+  .sheet{padding:18px 16px 22px}
+  .logincard{padding:22px 18px}
+  .btn{min-height:42px}
+  .bars{height:112px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
